@@ -73,9 +73,9 @@ export const portfolioData = {
     firstName: "Vansh",
     lastName: "Kesarwani",
     monogram: "VK",
-    availability: "Available for Opportunities",
+    availability: "Open to Ship · Available for Opportunities",
     designationLine:
-      "Associate Software Engineer • MERN Stack Developer • AI & ML Enthusiast",
+      "Associate Software Engineer • MERN Stack • React Native • AI & ML",
     identities: [
       "Associate Software Engineer",
       "MERN Stack Developer",
@@ -83,9 +83,23 @@ export const portfolioData = {
       "AI & Machine Learning Enthusiast",
     ],
     aboutCardBio:
-      "I'm a BCA graduate, currently pursuing MCA in Artificial Intelligence & Machine Learning. I love building scalable applications, exploring AI, and turning complex problems into simple solutions.",
+      "BCA grad & MCA (AI & ML) scholar obsessed with clean architecture, sharp UI motion, and AI that actually ships. From MERN & React Native products to semantic search and 110K+ row analytics, I turn complex specs into fast, human-first software.",
     beyondBio:
-      "I believe in continuous learning, problem solving and creating impact through technology.",
+      "Always learning, always shipping — mixing engineering rigor with creative craft so every pixel and endpoint earns its place.",
+    vibeStates: [
+      { label: "Building", value: "Next.js + Applied AI Systems" },
+      { label: "Exploring", value: "RAG Pipelines & 3D Web Motion" },
+      { label: "Mode", value: "Deep Focus · Ready to Collab" },
+    ],
+    marqueeItems: [
+      "FULL-STACK CRAFT",
+      "AI & DATA",
+      "3D INTERFACES",
+      "VASTORA TECH PVT. LTD.",
+      "OPEN FOR COLLABS",
+      "MERN & NEXT.JS",
+      "REACT NATIVE",
+    ],
     location: "Pratapgarh, Uttar Pradesh, India",
     contact: {
       email: "vanshkesarwanivk02@gmail.com",
