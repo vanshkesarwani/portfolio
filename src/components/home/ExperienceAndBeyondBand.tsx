@@ -1,172 +1,391 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { Building2, GraduationCap, Sparkles } from "lucide-react";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import {
+  Award,
+  Briefcase,
+  Building2,
+  GraduationCap,
+  Sparkles,
+} from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
+import { useInteractiveTiltEnabled } from "@/hooks/useFinePointer";
 
-export function ExperienceAndBeyondBand() {
-  const reduced = useReducedMotion();
-  const { experienceTimeline, education } = portfolioData;
+const COMPANY_FULL_NAME = "Vastora Tech Pvt. Ltd.";
+const BEYOND_PILLS = ["Learner", "Creator", "Dreamer"];
+
+interface ExperienceAndBeyondBandProps {
+  calmMode: boolean;
+}
+
+function TiltGlassPanel({
+  children,
+  className = "",
+  delay = 0,
+  id,
+  interactive,
+  staticMode,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+  id?: string;
+  interactive: boolean;
+  staticMode: boolean;
+}) {
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const glareX = useMotionValue(50);
+  const glareY = useMotionValue(50);
+
+  const springX = useSpring(mouseX, { stiffness: 150, damping: 22 });
+  const springY = useSpring(mouseY, { stiffness: 150, damping: 22 });
+
+  const rotateX = useTransform(springY, [-0.5, 0.5], [4.5, -4.5]);
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-4.5, 4.5]);
+  const glareBg = useMotionTemplate`radial-gradient(420px circle at ${glareX}% ${glareY}%, rgba(249, 115, 22, 0.14), transparent 68%)`;
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!interactive) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    mouseX.set(x - 0.5);
+    mouseY.set(y - 0.5);
+    glareX.set(x * 100);
+    glareY.set(y * 100);
+  };
+
+  const handleMouseLeave = () => {
+    if (!interactive) return;
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   return (
-    <section id="experience" className="relative py-6 sm:py-8">
-      <div className="max-w-[1260px] mx-auto px-5 sm:px-8">
-        <div className="grid lg:grid-cols-12 gap-5 items-stretch">
-          {/* Left Panel: 03. My Experience (VastoraTech Connected Timeline) + Education */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-6 rounded-2xl bg-[#0C0F14]/95 border border-white/[0.08] p-6 sm:p-8 relative overflow-hidden"
+    <motion.div
+      id={id}
+      initial={staticMode ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      onMouseMove={interactive ? handleMouseMove : undefined}
+      onMouseLeave={interactive ? handleMouseLeave : undefined}
+      style={
+        interactive
+          ? {
+              rotateX,
+              rotateY,
+              transformStyle: "preserve-3d",
+            }
+          : undefined
+      }
+      className={`group relative rounded-3xl glass-surface overflow-hidden transition-colors duration-300 hover:border-[#F97316]/40 ${className}`}
+    >
+      {interactive && (
+        <motion.div
+          aria-hidden="true"
+          style={{ background: glareBg }}
+          className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        />
+      )}
+      {children}
+    </motion.div>
+  );
+}
+
+export function ExperienceAndBeyondBand({
+  calmMode,
+}: ExperienceAndBeyondBandProps) {
+  const prefersReduced = useReducedMotion();
+  const interactive = useInteractiveTiltEnabled(calmMode);
+  const staticMode = Boolean(prefersReduced) || calmMode;
+
+  const { experienceTimeline, education } = portfolioData;
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 60%"],
+  });
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+  });
+
+  return (
+    <section
+      id="experience"
+      className="relative py-16 sm:py-24 lg:py-28 overflow-x-clip"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-0 -translate-y-1/2 w-[360px] sm:w-[540px] h-[340px] sm:h-[420px] rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.08),transparent_70%)] blur-3xl pointer-events-none"
+      />
+
+      <div className="relative z-10 max-w-[1260px] 2xl:max-w-[1360px] mx-auto px-4 min-[390px]:px-5 sm:px-8 space-y-10 sm:space-y-12">
+        {/* Editorial Chapter Header */}
+        <motion.div
+          initial={staticMode ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.07] pb-6"
+        >
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#F59E0B]">
+              <Sparkles className="w-3.5 h-3.5 fill-[#F59E0B]" />
+              <span>03. Experience &amp; Journey</span>
+            </div>
+            <h2 className="font-[family-name:var(--font-editorial)] font-bold text-[clamp(1.75rem,4.5vw,2.875rem)] leading-[1.08] tracking-tight text-[#F7F4ED]">
+              Building Solutions at{" "}
+              <span className="bg-gradient-to-r from-[#F97316] via-[#FB923C] to-[#F59E0B] bg-clip-text text-transparent">
+                {COMPANY_FULL_NAME}
+              </span>
+            </h2>
+          </div>
+
+          <p className="text-xs sm:text-sm text-[#9CA3AF] max-w-sm leading-relaxed">
+            Shipping production MERN &amp; React Native systems backed by strong CS &amp; AI/ML academics.
+          </p>
+        </motion.div>
+
+        {/* Main 2-Column Interactive Grid */}
+        <div className="grid lg:grid-cols-12 gap-5 sm:gap-7 items-stretch perspective-1200">
+          {/* Left Panel: Scroll-Linked Timeline (Vastora Tech Pvt. Ltd. + Education) */}
+          <TiltGlassPanel
+            interactive={interactive}
+            staticMode={staticMode}
+            className="lg:col-span-7 p-5 sm:p-8 lg:p-9 flex flex-col justify-between"
           >
-            {/* Bottom-Left Warm Orange Arc Glow */}
             <div
               aria-hidden="true"
-              className="absolute -bottom-16 -left-16 w-64 h-44 rounded-full bg-[#F97316]/25 blur-3xl pointer-events-none"
+              className="absolute -bottom-20 -left-20 w-72 h-52 rounded-full bg-[#F97316]/15 blur-3xl pointer-events-none"
             />
 
-            <div className="relative z-10 grid sm:grid-cols-12 gap-6 items-start">
-              {/* Left Editorial Heading */}
-              <div className="sm:col-span-5 space-y-2.5">
-                <div className="inline-flex items-center gap-2 text-xs font-medium text-[#F59E0B]">
-                  <Sparkles className="w-3.5 h-3.5 fill-[#F59E0B]" />
-                  <span>03. My Experience</span>
+            <div
+              ref={timelineRef}
+              className="relative z-20 pl-6 sm:pl-8 space-y-8"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute left-[7px] top-2 bottom-2 w-[2px] bg-white/10 rounded-full"
+              />
+
+              <motion.div
+                aria-hidden="true"
+                style={{ scaleY: staticMode ? 1 : lineScaleY }}
+                className="absolute left-[7px] top-2 bottom-2 w-[2px] origin-top rounded-full bg-gradient-to-b from-[#F97316] via-[#FB923C] to-[#F59E0B] shadow-[0_0_12px_rgba(249,115,22,0.7)]"
+              />
+
+              {/* Block 1: Vastora Tech Pvt. Ltd. */}
+              <div className="relative space-y-4">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[25px] sm:-left-[33px] top-1 flex h-4 w-4 items-center justify-center"
+                >
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F97316] opacity-50" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#F97316] ring-4 ring-[#0C0F14]" />
+                </span>
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-[#F97316]/15 border border-[#F97316]/30 flex items-center justify-center text-[#F97316] shrink-0">
+                      <Building2 className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm sm:text-base font-bold text-[#F7F4ED] tracking-tight">
+                        {COMPANY_FULL_NAME}
+                      </h3>
+                      <span className="text-[11px] font-mono text-[#9CA3AF]">
+                        Professional Experience
+                      </span>
+                    </div>
+                  </div>
+
+                  <span className="px-3 py-1 rounded-full text-[11px] font-mono bg-[#F97316]/12 border border-[#F97316]/30 text-[#FBBF24]">
+                    Career Track
+                  </span>
                 </div>
 
-                <h2 className="font-[family-name:var(--font-editorial)] font-bold text-2xl sm:text-[30px] leading-[1.12] text-[#F7F4ED]">
-                  Building
-                  <br />
-                  Solutions at{" "}
-                  <span className="text-[#F97316]">
-                    {experienceTimeline.company}.
-                  </span>
-                </h2>
+                <div className="grid sm:grid-cols-2 gap-3.5">
+                  {experienceTimeline.positions.map((pos, idx) => (
+                    <motion.div
+                      key={pos.title}
+                      initial={staticMode ? false : { opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.45, delay: idx * 0.08 }}
+                      whileHover={interactive ? { y: -4 } : undefined}
+                      className="rounded-2xl bg-[#06070A]/80 border border-white/[0.08] hover:border-[#F97316]/50 p-4 space-y-2 transition-all"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <Briefcase className="w-4 h-4 text-[#F59E0B] shrink-0" />
+                        <span className="font-mono text-[10.5px] text-[#F59E0B] bg-[#F59E0B]/10 px-2 py-0.5 rounded-md">
+                          {pos.period}
+                        </span>
+                      </div>
+                      <div className="text-sm font-semibold text-[#F7F4ED] leading-snug">
+                        {pos.title}
+                      </div>
+                      <div className="text-[11px] text-[#9CA3AF]">
+                        {COMPANY_FULL_NAME}
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
 
-              {/* Right Connected Timeline: VastoraTech (Full-time & Internship) + Education (MCA & BCA) */}
-              <div className="sm:col-span-7 relative pl-6 border-l border-white/15 space-y-5">
-                {/* Connected VastoraTech Employment Block */}
-                <div className="relative space-y-3">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#F97316] ring-4 ring-[#0C0F14]"
-                  />
+              {/* Block 2: Education (MCA & BCA) */}
+              <div className="relative space-y-4 pt-2">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[25px] sm:-left-[33px] top-3 flex h-4 w-4 items-center justify-center"
+                >
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#FBBF24] ring-4 ring-[#0C0F14]" />
+                </span>
 
-                  <div className="flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-[#F59E0B] shrink-0" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#F7F4ED]">
-                      {experienceTimeline.company}
-                    </span>
+                <div className="inline-flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-[#F59E0B]/15 border border-[#F59E0B]/30 flex items-center justify-center text-[#F59E0B] shrink-0">
+                    <GraduationCap className="w-4 h-4" />
                   </div>
-
-                  {/* Two Distinct Connected Positions */}
-                  <div className="space-y-2.5 pl-1 border-l border-[#F97316]/35 ml-1.5">
-                    {experienceTimeline.positions.map((pos) => (
-                      <div key={pos.title} className="pl-3 space-y-0.5">
-                        <div className="text-xs sm:text-[13px] font-semibold text-[#F7F4ED]">
-                          {pos.title}
-                        </div>
-                        <div className="font-mono text-[11px] text-[#F59E0B]">
-                          {pos.period}
-                        </div>
-                      </div>
-                    ))}
+                  <div>
+                    <h3 className="text-sm sm:text-base font-bold text-[#F7F4ED] tracking-tight">
+                      Education
+                    </h3>
+                    <span className="text-[11px] font-mono text-[#9CA3AF]">
+                      Academic Credentials
+                    </span>
                   </div>
                 </div>
 
-                {/* Education Block (MCA & BCA) */}
-                <div className="relative space-y-2.5 pt-1">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[29px] top-2.5 w-2.5 h-2.5 rounded-full bg-[#FBBF24] ring-4 ring-[#0C0F14]"
-                  />
-
-                  <div className="flex items-center gap-2">
-                    <GraduationCap className="w-4 h-4 text-[#F59E0B] shrink-0" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#F7F4ED]">
-                      Education
-                    </span>
-                  </div>
-
-                  <div className="space-y-2">
-                    {education.map((edu) => (
-                      <div key={edu.id} className="space-y-0.5">
-                        <div className="text-xs sm:text-[13px] font-semibold text-[#F7F4ED]">
+                <div className="space-y-3">
+                  {education.map((edu, idx) => (
+                    <motion.div
+                      key={edu.id}
+                      initial={staticMode ? false : { opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.45, delay: 0.1 + idx * 0.08 }}
+                      whileHover={interactive ? { x: 4 } : undefined}
+                      className="rounded-2xl bg-[#06070A]/80 border border-white/[0.08] hover:border-[#F59E0B]/45 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-all"
+                    >
+                      <div className="space-y-1">
+                        <div className="text-sm font-semibold text-[#F7F4ED]">
                           {edu.shortDegree}
-                          {edu.specialization ? ` — ${edu.specialization}` : ""}
+                          {edu.specialization ? (
+                            <span className="text-[#9CA3AF] font-normal">
+                              {" "}
+                              — {edu.specialization}
+                            </span>
+                          ) : null}
                         </div>
-                        <div className="text-[11px] text-[#9CA3AF]">
-                          {edu.institution} · {edu.period} ·{" "}
-                          <span className="text-[#F7F4ED] font-medium">
-                            CGPA: {edu.cgpa}
+                        <div className="text-xs text-[#9CA3AF]">
+                          {edu.institution} ·{" "}
+                          <span className="font-mono text-[11px]">
+                            {edu.period}
                           </span>
                         </div>
                       </div>
-                    ))}
-                  </div>
+
+                      <div className="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-full bg-[#0C0F14] border border-white/10 text-xs font-mono text-[#F7F4ED] shrink-0">
+                        <Award className="w-3.5 h-3.5 text-[#F97316]" />
+                        <span>CGPA: {edu.cgpa}</span>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
               </div>
             </div>
-          </motion.div>
+          </TiltGlassPanel>
 
           {/* Right Panel: 04. Beyond the Code */}
-          <motion.div
+          <TiltGlassPanel
             id="beyond"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="lg:col-span-6 rounded-2xl bg-[#0C0F14]/95 border border-white/[0.08] p-6 sm:p-8 relative overflow-hidden flex items-center"
+            delay={0.1}
+            interactive={interactive}
+            staticMode={staticMode}
+            className="lg:col-span-5 p-5 sm:p-8 lg:p-9 flex flex-col justify-between gap-6"
           >
-            <div className="grid sm:grid-cols-12 gap-4 items-center w-full relative z-10">
-              <div className="sm:col-span-7 space-y-3">
-                <span className="text-xs font-medium text-[#F59E0B] block">
-                  04. Beyond the Code
-                </span>
+            <div
+              aria-hidden="true"
+              className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#F59E0B]/12 blur-3xl pointer-events-none"
+            />
 
-                <h2 className="text-xl sm:text-2xl font-bold leading-snug text-[#F7F4ED]">
-                  A Learner. A Creator.
-                  <br />A Dreamer.
-                </h2>
-
-                <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
-                  {portfolioData.personal.beyondBio}
-                </p>
-
-                <div className="pt-1 flex justify-end sm:justify-start">
-                  <span className="font-[family-name:var(--font-script)] text-3xl text-[#FBBF24]/90 -rotate-6 inline-block">
-                    Vansh
-                  </span>
-                </div>
+            <div className="relative z-20 space-y-4">
+              <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#F59E0B]">
+                <Sparkles className="w-3.5 h-3.5 fill-[#F59E0B]" />
+                <span>04. Beyond the Code</span>
               </div>
 
-              <div className="sm:col-span-5 relative h-44 sm:h-52 flex items-end justify-center">
-                {/* Glowing Orange Arc Behind Upward Portrait */}
-                <div
+              <h3 className="font-[family-name:var(--font-editorial)] text-[clamp(1.5rem,3.5vw,2rem)] font-bold leading-[1.15] text-[#F7F4ED]">
+                A Learner. A Creator.
+                <br />
+                <span className="text-[#F97316]">A Dreamer.</span>
+              </h3>
+
+              <p className="text-sm text-[#9CA3AF] leading-[1.75]">
+                {portfolioData.personal.beyondBio}
+              </p>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                {BEYOND_PILLS.map((pill) => (
+                  <span
+                    key={pill}
+                    className="px-3 py-1 rounded-full text-xs font-medium bg-[#06070A]/80 border border-white/10 text-[#E5E7EB] hover:border-[#F97316]/60 hover:text-[#FBBF24] transition-colors"
+                  >
+                    {pill}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative z-20 flex items-end justify-between gap-3 pt-4 border-t border-white/[0.06]">
+              <div className="pb-2">
+                <span className="block text-[11px] font-mono uppercase tracking-wider text-[#9CA3AF] mb-1">
+                  Signed
+                </span>
+                <span className="font-[family-name:var(--font-script)] text-3xl sm:text-4xl text-[#FBBF24] -rotate-6 inline-block drop-shadow-[0_4px_14px_rgba(249,115,22,0.3)]">
+                  Vansh
+                </span>
+              </div>
+
+              <div className="relative w-36 min-[390px]:w-44 sm:w-48 h-40 min-[390px]:h-48 sm:h-52 flex items-end justify-center shrink-0">
+                <motion.div
                   aria-hidden="true"
-                  className="absolute right-0 bottom-0 w-40 h-40 rounded-full border-r-2 border-t-2 border-[#F97316]/75 shadow-[0_0_24px_rgba(249,115,22,0.35)] pointer-events-none"
+                  animate={staticMode ? undefined : { rotate: 360 }}
+                  transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+                  className="absolute right-0 bottom-0 w-36 min-[390px]:w-44 h-36 min-[390px]:h-44 rounded-full border-r-2 border-t-2 border-[#F97316]/75 shadow-[0_0_28px_rgba(249,115,22,0.32)] pointer-events-none"
                 />
 
                 <motion.div
-                  whileHover={reduced ? undefined : { scale: 1.03 }}
-                  transition={{ duration: 0.3 }}
-                  className="relative w-40 h-44 sm:w-44 sm:h-48"
+                  whileHover={interactive ? { scale: 1.04, y: -4 } : undefined}
+                  transition={{ duration: 0.35 }}
+                  style={interactive ? { transform: "translateZ(30px)" } : undefined}
+                  className="relative w-36 min-[390px]:w-44 sm:w-48 h-40 min-[390px]:h-48 sm:h-52 z-10"
                 >
                   <Image
                     src="/images/vansh-beyond-hd.png"
                     alt="Vansh Kumar Kesarwani monochrome upward portrait"
                     fill
                     unoptimized
-                    sizes="(max-width: 640px) 160px, 176px"
-                    className="object-contain object-bottom"
+                    sizes="(max-width: 390px) 144px, (max-width: 640px) 176px, 192px"
+                    className="object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.85)]"
                   />
                 </motion.div>
               </div>
             </div>
-          </motion.div>
+          </TiltGlassPanel>
         </div>
       </div>
     </section>
