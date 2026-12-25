@@ -1,0 +1,475 @@
+export interface SkillDomain {
+  id: string;
+  index: string;
+  name: string;
+  summary: string;
+  focusTag: string;
+  skills: string[];
+}
+
+export interface ProjectHighlight {
+  label: string;
+  detail: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  index: string;
+  title: string;
+  shortTitle: string;
+  subtitle: string;
+  shortSubtitle: string;
+  category: "ai" | "fullstack" | "analytics";
+  year: string;
+  statusLabel: string;
+  technologies: string[];
+  description: string;
+  features: string[];
+  architectureHighlights: ProjectHighlight[];
+  liveUrl?: string;
+  githubUrl?: string;
+  supportsSimulator?: boolean;
+  previewType: "ai-matcher" | "velura" | "wanderlust" | "revenue-analytics";
+}
+
+export interface ExperiencePosition {
+  title: string;
+  period: string;
+  summary: string;
+  stack: string[];
+}
+
+export interface ExperienceCompany {
+  id: string;
+  company: string;
+  location: string;
+  positions: ExperiencePosition[];
+}
+
+export interface EducationItem {
+  id: string;
+  degree: string;
+  shortDegree: string;
+  specialization?: string;
+  institution: string;
+  location: string;
+  period: string;
+  cgpa: string;
+  status: string;
+  description: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  category: string;
+  scope: string;
+}
+
+export const portfolioData = {
+  personal: {
+    name: "Vansh Kumar Kesarwani",
+    firstName: "Vansh",
+    lastName: "Kesarwani",
+    monogram: "VK",
+    availability: "Available for Opportunities",
+    designationLine:
+      "Associate Software Engineer • MERN Stack Developer • AI & ML Enthusiast",
+    identities: [
+      "Associate Software Engineer",
+      "MERN Stack Developer",
+      "React Native Developer",
+      "AI & Machine Learning Enthusiast",
+    ],
+    aboutCardBio:
+      "I'm a BCA graduate, currently pursuing MCA in Artificial Intelligence & Machine Learning. I love building scalable applications, exploring AI, and turning complex problems into simple solutions.",
+    beyondBio:
+      "I believe in continuous learning, problem solving and creating impact through technology.",
+    location: "Pratapgarh, Uttar Pradesh, India",
+    contact: {
+      email: "vanshkesarwanivk02@gmail.com",
+      phone: "+91-8756433837",
+      phoneRaw: "+918756433837",
+      github: "https://github.com/vanshkesarwani",
+      linkedin: "https://www.linkedin.com/in/vansh-kumar-kesarwani",
+      resumePdf: "/resume.pdf",
+    },
+  },
+
+  homeSkills: [
+    { id: "react", label: "React.js" },
+    { id: "nextjs", label: "Next.js" },
+    { id: "react-native", label: "React Native" },
+    { id: "python", label: "Python" },
+    { id: "ml", label: "Machine Learning" },
+    { id: "analytics", label: "Data Analytics" },
+    { id: "docker", label: "Docker" },
+    { id: "cicd", label: "CI/CD" },
+    { id: "sql", label: "SQL" },
+  ] as const,
+
+  skillDomains: [
+    {
+      id: "development",
+      index: "01",
+      name: "Development",
+      focusTag: "Web, Mobile & API Engineering",
+      summary:
+        "End-to-end application engineering across Next.js, React.js, React Native, Node.js, Express.js, and Python.",
+      skills: [
+        "JavaScript",
+        "Python",
+        "Java",
+        "React.js",
+        "React Native",
+        "Next.js",
+        "Node.js",
+        "Express.js",
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+      ],
+    },
+    {
+      id: "database",
+      index: "02",
+      name: "Database",
+      focusTag: "Relational & Document Persistence",
+      summary:
+        "Schema modeling, ODM validation, aggregation pipelines, and relational querying.",
+      skills: ["MongoDB", "Mongoose", "MySQL", "SQL"],
+    },
+    {
+      id: "ai-ml",
+      index: "03",
+      name: "AI & Machine Learning",
+      focusTag: "Embeddings, LLMs & Applied ML",
+      summary:
+        "Semantic matching systems, RAG pipelines, and predictive ML grounded in MCA AI/ML coursework.",
+      skills: [
+        "Machine Learning",
+        "Generative AI",
+        "LLMs",
+        "Prompt Engineering",
+        "RAG",
+        "LangChain",
+        "PyTorch",
+        "Scikit-learn",
+      ],
+    },
+    {
+      id: "analytics",
+      index: "04",
+      name: "Data Analytics",
+      focusTag: "Statistical & BI Storytelling",
+      summary:
+        "Transforming transactional datasets into RFM cohorts, CLV analysis, and Power BI dashboards.",
+      skills: [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn",
+        "Power BI",
+        "Advanced Excel",
+      ],
+    },
+    {
+      id: "devops",
+      index: "05",
+      name: "Tools & DevOps",
+      focusTag: "Shipping, Testing & Containers",
+      summary:
+        "Collaborative Git workflows, Docker containers, CI/CD checks, and Vercel deployments.",
+      skills: [
+        "Git",
+        "GitHub",
+        "Docker",
+        "CI/CD",
+        "Postman",
+        "VS Code",
+        "Vercel",
+      ],
+    },
+  ] satisfies SkillDomain[],
+
+  projects: [
+    {
+      id: "resume-job-matcher",
+      index: "01",
+      title: "Resume-to-Job Matcher with AI",
+      shortTitle: "Resume-to-Job Matcher",
+      subtitle: "Semantic Candidate Ranking & Skill Gap Engine",
+      shortSubtitle: "AI-Powered Job Matching",
+      category: "ai",
+      year: "2026",
+      statusLabel: "AI + Full Stack",
+      technologies: [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Python",
+        "FastAPI",
+        "Sentence Transformers",
+        "PyTorch",
+        "MongoDB",
+        "JWT",
+        "ReportLab",
+      ],
+      description:
+        "An AI-driven talent matching platform that parses resumes, computes semantic similarity with Sentence Transformers and PyTorch, detects skill gaps, ranks candidates, and exports structured PDF match reports.",
+      features: [
+        "Resume parsing",
+        "AI-powered job matching",
+        "Skill gap detection",
+        "Candidate-job matching and ranking",
+        "Embedding-based semantic comparison",
+        "PDF report generation",
+      ],
+      architectureHighlights: [
+        {
+          label: "Semantic Vector Engine",
+          detail:
+            "Uses Sentence Transformers on PyTorch to compute cosine similarity beyond keyword matching.",
+        },
+        {
+          label: "FastAPI + MongoDB Pipeline",
+          detail:
+            "JWT-authenticated FastAPI endpoints persist parsed profiles, match scores, and skill gap breakdowns.",
+        },
+        {
+          label: "ReportLab PDF Export",
+          detail:
+            "Generates downloadable evaluation reports summarizing match scores and missing skills.",
+        },
+      ],
+      previewType: "ai-matcher",
+    },
+    {
+      id: "velura-ecommerce",
+      index: "02",
+      title: "Velura — Luxury E-Commerce",
+      shortTitle: "Velura",
+      subtitle: "Production MERN Storefront & RBAC Admin Suite",
+      shortSubtitle: "Luxury E-Commerce",
+      category: "fullstack",
+      year: "2025",
+      statusLabel: "Live on Vercel",
+      technologies: [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JWT",
+        "Cloudinary",
+      ],
+      description:
+        "A production-deployed luxury e-commerce web application featuring product search, cart and wishlist management, coupon discounts, order tracking, Cloudinary media storage, and a role-based admin dashboard.",
+      features: [
+        "Product browsing and search",
+        "Shopping cart and wishlist",
+        "Coupons and order placement",
+        "Order tracking",
+        "Admin dashboard",
+        "Authentication and role-based access",
+      ],
+      architectureHighlights: [
+        {
+          label: "Admin RBAC Separation",
+          detail:
+            "Role-based access control governs products, banners, users, and order lifecycle updates.",
+        },
+        {
+          label: "Commerce State Flow",
+          detail:
+            "Cart, wishlist, coupon validation, checkout placement, and order tracking.",
+        },
+        {
+          label: "Cloudinary Media CDN",
+          detail:
+            "Cloud image upload and optimized delivery across product and banner assets.",
+        },
+      ],
+      liveUrl: "https://e-commerce-five-xi-63.vercel.app/",
+      githubUrl: "https://github.com/vanshkesarwani/e-commerce",
+      supportsSimulator: true,
+      previewType: "velura",
+    },
+    {
+      id: "wanderlust-rental",
+      index: "03",
+      title: "Wanderlust — Vacation Rental Platform",
+      shortTitle: "Wanderlust",
+      subtitle: "Geolocation Marketplace with Host Management",
+      shortSubtitle: "Vacation Rental",
+      category: "fullstack",
+      year: "2024",
+      statusLabel: "Live on Vercel",
+      technologies: [
+        "React",
+        "Vite",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose",
+        "Passport.js",
+        "Cloudinary",
+        "Mapbox",
+      ],
+      description:
+        "A full-stack vacation rental platform enabling property discovery, search and filtering, interactive Mapbox location maps, Passport.js session authorization, and host listing management.",
+      features: [
+        "Property discovery",
+        "Search and filtering",
+        "Host property listings",
+        "Authentication and authorization",
+        "Map-based location discovery",
+      ],
+      architectureHighlights: [
+        {
+          label: "Mapbox Geocoding",
+          detail:
+            "Converts host-entered addresses into geographic coordinates for interactive map pins.",
+        },
+        {
+          label: "Passport.js Authorization",
+          detail:
+            "Ensures only verified property owners can edit or delete their listings and reviews.",
+        },
+        {
+          label: "Host CRUD & Media",
+          detail:
+            "Mongoose data modeling paired with Cloudinary image storage.",
+        },
+      ],
+      liveUrl: "https://wanderlust-six-vert.vercel.app/",
+      githubUrl: "https://github.com/vanshkesarwani/wanderlust",
+      supportsSimulator: true,
+      previewType: "wanderlust",
+    },
+    {
+      id: "ecommerce-revenue-analytics",
+      index: "04",
+      title: "E-Commerce Customer Revenue Analytics",
+      shortTitle: "E-Commerce Analytics",
+      subtitle: "110K+ Order RFM Segmentation & CLV Intelligence",
+      shortSubtitle: "Data Insights",
+      category: "analytics",
+      year: "2025",
+      statusLabel: "Data & BI",
+      technologies: ["Python", "SQL", "Pandas", "Power BI"],
+      description:
+        "End-to-end revenue analytics across 110K+ e-commerce orders using Python, SQL, and Pandas to perform customer segmentation, RFM scoring, Customer Lifetime Value modeling, and interactive Power BI reporting.",
+      features: [
+        "Analysis of 110K+ orders",
+        "Customer segmentation",
+        "RFM analysis",
+        "Customer Lifetime Value analysis",
+        "Interactive Power BI dashboard",
+        "Business insights",
+      ],
+      architectureHighlights: [
+        {
+          label: "110K+ Order Pipeline",
+          detail:
+            "Cleaned and aggregated transactional order datasets with SQL and Pandas.",
+        },
+        {
+          label: "RFM & CLV Modeling",
+          detail:
+            "Scored Recency, Frequency, and Monetary percentiles across customer cohorts.",
+        },
+        {
+          label: "Executive Power BI",
+          detail:
+            "Interactive Power BI views surfacing revenue concentration and retention insights.",
+        },
+      ],
+      previewType: "revenue-analytics",
+    },
+  ] satisfies ProjectItem[],
+
+  experienceTimeline: {
+    id: "vastoratech",
+    company: "VastoraTech",
+    location: "Onsite · Web & Mobile Engineering",
+    positions: [
+      {
+        title: "Associate Software Engineer — Full-time",
+        period: "December 2026 – Present",
+        summary:
+          "Engineering production MERN Stack web platforms and React Native mobile applications across MongoDB, Express.js, React.js, and Node.js.",
+        stack: ["MERN Stack", "React Native", "MongoDB", "Express.js", "React.js", "Node.js"],
+      },
+      {
+        title: "Associate Software Engineer — Internship",
+        period: "September 2026 – December 2026",
+        summary:
+          "Completed intensive software engineering internship delivering full-stack MERN features, REST APIs, and cross-platform React Native workflows.",
+        stack: ["MERN Stack", "React Native", "REST APIs", "Git/GitHub"],
+      },
+    ],
+  } satisfies ExperienceCompany,
+
+  education: [
+    {
+      id: "mca",
+      degree: "Master of Computer Applications",
+      shortDegree: "MCA",
+      specialization: "AI & Machine Learning",
+      institution: "Amity University Online",
+      location: "Online",
+      period: "2025 – 2027",
+      cgpa: "8.82",
+      status: "In Progress",
+      description:
+        "Graduate specialization in Artificial Intelligence, Machine Learning, Generative AI, and scalable software systems.",
+    },
+    {
+      id: "bca",
+      degree: "Bachelor of Computer Applications",
+      shortDegree: "BCA",
+      institution: "Amity University Lucknow",
+      location: "Lucknow, Uttar Pradesh",
+      period: "2022 – 2025",
+      cgpa: "8.61",
+      status: "Completed",
+      description:
+        "Undergraduate degree covering computer science fundamentals, DSA in Java, DBMS, and web engineering.",
+    },
+  ] satisfies EducationItem[],
+
+  certifications: [
+    {
+      id: "apna-mern",
+      title: "Full Stack Web Development",
+      issuer: "Apna College",
+      category: "MERN Stack & Backend Engineering",
+      scope: "React.js, Node.js, Express.js, MongoDB, REST APIs, Authentication, Git & GitHub",
+    },
+    {
+      id: "apna-dsa",
+      title: "Data Structures & Algorithms in Java",
+      issuer: "Apna College",
+      category: "Algorithmic Problem Solving",
+      scope: "Arrays, Recursion, Linked Lists, Trees, Graphs & Complexity Analysis",
+    },
+    {
+      id: "cwh-analytics",
+      title: "Ultimate Job-Ready AI-Powered Data Analytics Course",
+      issuer: "CodeWithHarry",
+      category: "Data Analytics & AI Workflows",
+      scope: "Python, Pandas, NumPy, SQL, Power BI, Visualization & AI-Assisted Analysis",
+    },
+    {
+      id: "vastora-cert",
+      title: "VastoraTech Internship Certificate",
+      issuer: "VastoraTech",
+      category: "Industry Internship Verification",
+      scope: "Associate Software Engineer Internship (September 2026 – December 2026) · MERN Stack & React Native",
+    },
+  ] satisfies CertificationItem[],
+};
