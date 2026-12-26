@@ -6,9 +6,10 @@ import {
   AlertCircle,
   CheckCircle2,
   Copy,
+  ExternalLink,
   Mail,
+  MessageCircle,
   Phone,
-  Send,
   Sparkles,
   X,
 } from "lucide-react";
@@ -20,6 +21,8 @@ interface ContactModalProps {
   onCopy: (text: string, label: string) => void;
 }
 
+const WHATSAPP_NUMBER = portfolioData.personal.contact.phoneRaw.replace(/\D/g, "");
+
 export function ContactModal({ isOpen, onClose, onCopy }: ContactModalProps) {
   const [formData, setFormData] = useState({
     name: "",
@@ -27,11 +30,9 @@ export function ContactModal({ isOpen, onClose, onCopy }: ContactModalProps) {
     message: "",
     website: "",
   });
-  const [status, setStatus] = useState<
-    "idle" | "submitting" | "success" | "error"
-  >("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
-  const [showMailFallback, setShowMailFallback] = useState(false);
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState("");
 
   useEffect(() => {
     if (!isOpen) return;
@@ -46,38 +47,63 @@ export function ContactModal({ isOpen, onClose, onCopy }: ContactModalProps) {
     };
   }, [isOpen, onClose]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("submitting");
     setFeedback("");
-    setShowMailFallback(false);
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      const data = (await res.json()) as {
-        message?: string;
-        error?: string;
-        code?: string;
-      };
-
-      if (!res.ok) {
-        setStatus("error");
-        setFeedback(data.error || "Unable to send message.");
-        setShowMailFallback(data.code === "RESEND_NOT_CONFIGURED");
-        return;
-      }
-
+    // Silently ignore bot honeypot submissions
+    if (formData.website.trim().length > 0) {
       setStatus("success");
-      setFeedback(data.message || "Message delivered! Vansh will reply shortly.");
-      setFormData({ name: "", email: "", message: "", website: "" });
-    } catch {
+      setFeedback("Message received.");
+      return;
+    }
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (name.length < 2) {
       setStatus("error");
-      setFeedback("Network error. Please try again or email directly.");
-      setShowMailFallback(true);
+      setFeedback("Please enter your name (at least 2 characters).");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus("error");
+      setFeedback("Please enter a valid email address.");
+      return;
+    }
+
+    if (message.length < 5) {
+      setStatus("error");
+      setFeedback("Please write a brief message (at least 5 characters).");
+      return;
+    }
+
+    const whatsappText = [
+      "Hello Vansh, I visited your portfolio.",
+      "",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      "Message:",
+      message,
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      whatsappText
+    )}`;
+
+    setLastWhatsappUrl(whatsappUrl);
+    setStatus("success");
+    setFeedback(
+      `WhatsApp opened for +91 ${WHATSAPP_NUMBER.slice(2)} with your message.`
+    );
+    setFormData({ name: "", email: "", message: "", website: "" });
+
+    // Launch synchronously inside submit handler so mobile/desktop browsers don't block it
+    const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = whatsappUrl;
     }
   };
 
@@ -157,17 +183,30 @@ export function ContactModal({ isOpen, onClose, onCopy }: ContactModalProps) {
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="relative z-10 py-8 text-center space-y-3"
+                className="relative z-10 py-6 text-center space-y-4"
               >
-                <CheckCircle2 className="w-11 h-11 text-[#F97316] mx-auto" />
+                <CheckCircle2 className="w-11 h-11 text-[#25D366] mx-auto" />
                 <p className="text-sm text-[#F7F4ED]">{feedback}</p>
-                <button
-                  type="button"
-                  onClick={() => setStatus("idle")}
-                  className="min-h-[44px] px-5 py-2 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.98] transition-colors cursor-pointer"
-                >
-                  Send Again
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                  {lastWhatsappUrl && (
+                    <a
+                      href={lastWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-shimmer inline-flex items-center gap-1.5 h-10 px-5 rounded-full text-xs font-semibold bg-[#25D366] text-[#06070A] hover:brightness-105 active:scale-[0.97] transition"
+                    >
+                      <span>Open WhatsApp</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setStatus("idle")}
+                    className="h-10 px-5 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.97] transition cursor-pointer"
+                  >
+                    Send Again
+                  </button>
+                </div>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="relative z-10 space-y-4">
@@ -226,7 +265,7 @@ export function ContactModal({ isOpen, onClose, onCopy }: ContactModalProps) {
                   <textarea
                     id="modal-msg"
                     required
-                    minLength={10}
+                    minLength={5}
                     rows={4}
                     placeholder="Share your project idea or opportunity..."
                     value={formData.message}
@@ -238,34 +277,25 @@ export function ContactModal({ isOpen, onClose, onCopy }: ContactModalProps) {
                 </div>
 
                 {status === "error" && (
-                  <div className="p-3 rounded-xl bg-red-500/10 border border-red-400/30 text-xs text-red-200 space-y-1">
-                    <div className="flex items-start gap-2">
-                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                      <span>{feedback}</span>
-                    </div>
-                    {showMailFallback && (
-                      <a
-                        href={`mailto:${portfolioData.personal.contact.email}?subject=${encodeURIComponent(
-                          `Portfolio Inquiry from ${formData.name || "Visitor"}`
-                        )}&body=${encodeURIComponent(formData.message)}`}
-                        className="inline-block text-[#FBBF24] underline"
-                      >
-                        Email directly instead →
-                      </a>
-                    )}
+                  <div className="p-3 rounded-xl bg-red-500/10 border border-red-400/30 text-xs text-red-200 flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{feedback}</span>
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  className="btn-shimmer w-full h-10 sm:h-11 inline-flex items-center justify-center gap-2 px-6 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_10px_28px_rgba(249,115,22,0.3)] hover:brightness-105 active:scale-[0.98] disabled:opacity-60 transition-all cursor-pointer"
-                >
-                  <span>
-                    {status === "submitting" ? "Sending..." : "Send"}
-                  </span>
-                  <Send className="w-4 h-4" />
-                </button>
+                <div className="space-y-2 pt-0.5">
+                  <button
+                    type="submit"
+                    className="btn-shimmer w-full h-10 sm:h-11 inline-flex items-center justify-center gap-2 px-6 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_10px_28px_rgba(249,115,22,0.3)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Send via WhatsApp</span>
+                  </button>
+
+                  <p className="text-center font-mono text-[10.5px] text-[#9CA3AF]">
+                    Sends directly to +91 8756433837 on WhatsApp
+                  </p>
+                </div>
               </form>
             )}
           </motion.div>
