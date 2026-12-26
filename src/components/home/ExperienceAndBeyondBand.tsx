@@ -15,7 +15,6 @@ import {
   Award,
   Briefcase,
   Building2,
-  ExternalLink,
   GraduationCap,
   Sparkles,
 } from "lucide-react";
@@ -23,7 +22,6 @@ import { portfolioData } from "@/data/portfolioData";
 import { useInteractiveTiltEnabled } from "@/hooks/useFinePointer";
 
 const COMPANY_FULL_NAME = "Vastora Tech Pvt. Ltd.";
-const BEYOND_PILLS = ["Learner", "Creator", "Dreamer"];
 
 interface ExperienceAndBeyondBandProps {
   calmMode: boolean;
@@ -209,7 +207,7 @@ export function ExperienceAndBeyondBand({
                         {COMPANY_FULL_NAME}
                       </h3>
                       <span className="text-[11px] font-mono text-[#9CA3AF]">
-                        Professional Experience
+                        {experienceTimeline.location}
                       </span>
                     </div>
                   </div>
@@ -245,9 +243,6 @@ export function ExperienceAndBeyondBand({
                       <div className="text-sm sm:text-base font-semibold text-[#F7F4ED] leading-snug">
                         {pos.title}
                       </div>
-                      <div className="text-[11px] font-mono text-[#9CA3AF]">
-                        {COMPANY_FULL_NAME} · {experienceTimeline.location}
-                      </div>
                       <p className="text-xs sm:text-[13px] text-[#D1D5DB]/85 leading-relaxed">
                         {pos.summary}
                       </p>
@@ -260,17 +255,6 @@ export function ExperienceAndBeyondBand({
                             {tech}
                           </span>
                         ))}
-                      </div>
-                      <div className="pt-1.5">
-                        <a
-                          href="https://drive.google.com/file/d/12jk7po1nFPBnFoHImH_tD0FrarevTA8e/view"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-semibold bg-[#F97316]/12 border border-[#F97316]/35 text-[#FBBF24] hover:bg-[#F97316]/22 hover:border-[#F97316]/60 active:scale-[0.97] transition-all"
-                        >
-                          <span>Certificate</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
                       </div>
                     </motion.div>
                   ))}
@@ -368,17 +352,6 @@ export function ExperienceAndBeyondBand({
               <p className="text-sm text-[#9CA3AF] leading-[1.75]">
                 {portfolioData.personal.beyondBio}
               </p>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                {BEYOND_PILLS.map((pill) => (
-                  <span
-                    key={pill}
-                    className="px-3 py-1 rounded-full text-xs font-medium bg-[#06070A]/80 border border-white/10 text-[#E5E7EB] hover:border-[#F97316]/60 hover:text-[#FBBF24] transition-colors"
-                  >
-                    {pill}
-                  </span>
-                ))}
-              </div>
             </div>
 
             <div className="relative z-20 flex items-end justify-between gap-3 pt-4 border-t border-white/[0.06]">

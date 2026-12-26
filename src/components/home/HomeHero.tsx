@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, Copy, FileText, Send } from "lucide-react";
+import { ArrowRight, Copy, Send } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
 import {
   GithubIcon,
@@ -22,14 +22,12 @@ import { HeroVisualOrbit } from "./HeroVisualOrbit";
 
 interface HomeHeroProps {
   onOpenContact: () => void;
-  onOpenResume: () => void;
   onCopy: (text: string, label: string) => void;
   calmMode: boolean;
 }
 
 export function HomeHero({
   onOpenContact,
-  onOpenResume,
   onCopy,
   calmMode,
 }: HomeHeroProps) {
@@ -253,17 +251,6 @@ export function HomeHero({
                 <GmailHoverIcon size={15} className="text-[#F97316] shrink-0" />
                 <span>Email</span>
                 <Copy className="w-3 h-3 text-[#9CA3AF]" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenResume}
-                aria-label="View resume"
-                title="View Resume"
-                className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-3 sm:px-3.5 rounded-xl glass-surface text-[11.5px] sm:text-xs font-mono text-[#D1D5DB] hover:text-[#FBBF24] hover:border-[#F97316]/55 active:scale-[0.97] transition-all cursor-pointer"
-              >
-                <FileText className="w-3.5 h-3.5 text-[#F97316]" />
-                <span>CV</span>
               </button>
             </motion.div>
           </div>

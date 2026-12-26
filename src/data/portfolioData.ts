@@ -97,7 +97,7 @@ export const portfolioData = {
       "AI & Machine Learning Enthusiast",
     ],
     aboutCardBio:
-      "BCA grad & MCA (AI & ML) scholar obsessed with clean architecture, sharp UI motion, and AI that actually ships. From MERN & React Native products to semantic search and 110K+ row analytics, I turn complex specs into fast, human-first software.",
+      "BCA graduate and MCA (AI & ML) scholar focused on sharp UI motion, scalable APIs, and applied AI. From MERN & React Native apps to semantic matching and 110K+ row analytics, I build practical software end to end.",
     beyondBio:
       "Always learning, always shipping — mixing engineering rigor with creative craft so every pixel and endpoint earns its place.",
     vibeStates: [
@@ -106,12 +106,12 @@ export const portfolioData = {
       { label: "Mode", value: "Deep Focus · Ready to Collab" },
     ],
     marqueeItems: [
-      "FULL-STACK CRAFT",
-      "AI & DATA",
-      "3D INTERFACES",
-      "OPEN FOR COLLABS",
-      "MERN & NEXT.JS",
-      "REACT NATIVE",
+      "WEB & MOBILE",
+      "SEMANTIC AI & RAG",
+      "DATA ANALYTICS",
+      "INTERACTIVE 3D UI",
+      "SCALABLE APIS",
+      "CLOUD & DEVOPS",
     ],
     location: "Pratapgarh, Uttar Pradesh, India",
     contact: {

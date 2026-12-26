@@ -11,7 +11,6 @@ import {
   useTransform,
 } from "framer-motion";
 import {
-  ArrowRight,
   BarChart3,
   Brain,
   Code2,
@@ -28,7 +27,6 @@ import { useInteractiveTiltEnabled } from "@/hooks/useFinePointer";
 import { LiveVibeWidget } from "./LiveVibeWidget";
 
 interface AboutAndSkillsBandProps {
-  onKnowMore: () => void;
   calmMode: boolean;
 }
 
@@ -171,7 +169,6 @@ function TiltBentoCard({
 }
 
 export function AboutAndSkillsBand({
-  onKnowMore,
   calmMode,
 }: AboutAndSkillsBandProps) {
   const prefersReduced = useReducedMotion();
@@ -212,7 +209,7 @@ export function AboutAndSkillsBand({
           </div>
 
           <p className="text-xs sm:text-sm text-[#9CA3AF] max-w-sm leading-relaxed">
-            Zero fluff, clean architecture, and interfaces engineered to feel effortless.
+            Built with clean architecture and tactile motion for everyday usability.
           </p>
         </motion.div>
 
@@ -382,22 +379,6 @@ export function AboutAndSkillsBand({
                 );
               })}
             </div>
-
-            {/* Action Row */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/[0.06] relative z-10">
-              <button
-                type="button"
-                onClick={onKnowMore}
-                className="btn-shimmer group inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-5 sm:px-6 rounded-full text-xs sm:text-[13px] font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_8px_22px_rgba(249,115,22,0.26)] hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer whitespace-nowrap"
-              >
-                <span>View Resume</span>
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
-
-              <span className="text-[11px] sm:text-xs text-[#9CA3AF]">
-                3 Role Resumes · PDF Preview
-              </span>
-            </div>
           </TiltBentoCard>
         </div>
 
@@ -433,17 +414,6 @@ export function AboutAndSkillsBand({
                 Battle-tested tools I reach for to ship fast web apps, mobile
                 products, and practical AI pipelines.
               </p>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                {["Web & Mobile", "AI & Data", "DevOps & DB"].map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 rounded-full text-[11px] font-medium bg-[#06070A]/80 border border-white/10 text-[#D1D5DB]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
             </motion.div>
 
             {/* Right 3x3 Interactive 3D Skill Cards */}

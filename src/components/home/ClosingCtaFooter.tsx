@@ -7,7 +7,7 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "framer-motion";
-import { ArrowRight, ArrowUp, Copy, FileText, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUp, Copy, Heart, Sparkles } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
 import {
   GithubIcon,
@@ -19,14 +19,12 @@ import { MagneticWrapper } from "./MagneticButton";
 
 interface ClosingCtaFooterProps {
   onOpenContact: () => void;
-  onOpenResume: () => void;
   onCopy: (text: string, label: string) => void;
   calmMode: boolean;
 }
 
 export function ClosingCtaFooter({
   onOpenContact,
-  onOpenResume,
   onCopy,
   calmMode,
 }: ClosingCtaFooterProps) {
@@ -137,14 +135,6 @@ export function ClosingCtaFooter({
                     className="group w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:border-[#EA4335]/60 hover:bg-[#EA4335]/10 active:scale-[0.96] transition-all cursor-pointer"
                   >
                     <GmailHoverIcon size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onOpenResume}
-                    aria-label="Preview Resume"
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.96] transition-all cursor-pointer"
-                  >
-                    <FileText className="w-4 h-4" />
                   </button>
                 </div>
               </div>

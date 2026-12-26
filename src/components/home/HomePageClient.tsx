@@ -77,15 +77,11 @@ export function HomePageClient() {
         <main>
           <HomeHero
             onOpenContact={() => setContactOpen(true)}
-            onOpenResume={() => handleOpenResume("ase")}
             onCopy={handleCopy}
             calmMode={calmMode}
           />
           <KineticMarquee calmMode={calmMode} />
-          <AboutAndSkillsBand
-            onKnowMore={() => handleOpenResume("ase")}
-            calmMode={calmMode}
-          />
+          <AboutAndSkillsBand calmMode={calmMode} />
           <ProjectsShowcaseBand
             onOpenSimulator={setSimulatorProject}
             calmMode={calmMode}
@@ -96,7 +92,6 @@ export function HomePageClient() {
 
         <ClosingCtaFooter
           onOpenContact={() => setContactOpen(true)}
-          onOpenResume={() => handleOpenResume("ase")}
           onCopy={handleCopy}
           calmMode={calmMode}
         />

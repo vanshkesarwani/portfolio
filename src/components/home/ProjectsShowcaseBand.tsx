@@ -12,11 +12,9 @@ import {
   useTransform,
 } from "framer-motion";
 import {
-  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   Eye,
-  Layers,
   Sparkles,
   X,
 } from "lucide-react";
@@ -300,14 +298,12 @@ export function ProjectsShowcaseBand({
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
-  const [showAllModal, setShowAllModal] = useState(false);
 
   useEffect(() => {
-    if (!selectedProject && !showAllModal) return;
+    if (!selectedProject) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setSelectedProject(null);
-        setShowAllModal(false);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -316,7 +312,7 @@ export function ProjectsShowcaseBand({
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [selectedProject, showAllModal]);
+  }, [selectedProject]);
 
   return (
     <section
@@ -351,15 +347,9 @@ export function ProjectsShowcaseBand({
             </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowAllModal(true)}
-            className="btn-shimmer group self-start md:self-auto inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-4 sm:px-5 rounded-full text-xs font-semibold glass-surface border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.97] transition-all cursor-pointer whitespace-nowrap"
-          >
-            <Layers className="w-3.5 h-3.5 text-[#F97316]" />
-            <span>All Projects</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-          </button>
+          <div className="self-start md:self-auto px-4 py-1.5 rounded-full glass-surface text-xs font-mono text-[#D1D5DB] whitespace-nowrap">
+            04 Featured Builds
+          </div>
         </motion.div>
 
         {/* 2x2 Interactive Showcase Grid */}
@@ -499,92 +489,6 @@ export function ProjectsShowcaseBand({
                     <span>GitHub</span>
                   </a>
                 )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* All Projects Summary Drawer */}
-      <AnimatePresence>
-        {showAllModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
-            role="dialog"
-            aria-modal="true"
-            aria-label="All projects overview"
-            onClick={() => setShowAllModal(false)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ type: "spring", stiffness: 280, damping: 26 }}
-              className="w-full max-w-4xl rounded-3xl glass-surface bg-[#0C0F14]/95 p-5 sm:p-8 space-y-5 shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-                <div>
-                  <span className="font-mono text-xs text-[#F97316]">
-                    Selected Engineering Portfolio
-                  </span>
-                  <h3 className="font-[family-name:var(--font-editorial)] text-xl sm:text-2xl font-bold text-[#F7F4ED]">
-                    All Four Projects
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowAllModal(false)}
-                  aria-label="Close all projects modal"
-                  className="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/60 transition-colors cursor-pointer shrink-0"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                {portfolioData.projects.map((p) => (
-                  <div
-                    key={p.id}
-                    className="p-5 rounded-2xl bg-[#06070A]/85 border border-white/10 hover:border-[#F97316]/40 transition-colors space-y-2.5"
-                  >
-                    <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-[#F97316]">{p.index}</span>
-                      <span className="text-[#9CA3AF]">{p.statusLabel}</span>
-                    </div>
-                    <h4 className="text-base font-semibold text-[#F7F4ED]">
-                      {p.title}
-                    </h4>
-                    <p className="text-xs text-[#9CA3AF] leading-relaxed">
-                      {p.description}
-                    </p>
-                    <div className="flex flex-wrap gap-1 pt-1">
-                      {p.technologies.slice(0, 5).map((t) => (
-                        <span
-                          key={t}
-                          className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#0C0F14] border border-white/10 text-[#D1D5DB]"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowAllModal(false);
-                        setSelectedProject(p);
-                      }}
-                      className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-xs font-semibold bg-[#F97316]/12 border border-[#F97316]/35 text-[#FBBF24] hover:bg-[#F97316]/22 active:scale-[0.98] transition cursor-pointer"
-                    >
-                      <span>Details</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
               </div>
             </motion.div>
           </motion.div>

@@ -373,47 +373,6 @@ export function HomeHeader({
                     );
                   })}
                 </nav>
-
-                {/* Quick 3-Resume Downloads inside Drawer */}
-                <div className="pt-3 border-t border-white/[0.08] space-y-2.5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F59E0B]">
-                    Quick Resume PDFs
-                  </div>
-                  <div className="grid grid-cols-1 gap-2">
-                    {portfolioData.resumes.map((r) => (
-                      <div
-                        key={r.id}
-                        className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#0C0F14] border border-white/[0.08]"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setMobileOpen(false);
-                            onPreviewResume(r.id);
-                          }}
-                          className="text-left min-w-0 flex-1 cursor-pointer"
-                        >
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#F97316]/15 text-[#F97316]">
-                              {r.badge}
-                            </span>
-                            <span className="text-xs font-medium text-[#F7F4ED] truncate">
-                              {r.role}
-                            </span>
-                          </div>
-                        </button>
-                        <a
-                          href={r.file}
-                          download={r.downloadName}
-                          aria-label={`Download ${r.role} PDF`}
-                          className="w-9 h-9 rounded-lg bg-[#F97316]/15 border border-[#F97316]/35 flex items-center justify-center text-[#FBBF24] shrink-0"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
 
               {/* Drawer Footer CTA & Socials */}
