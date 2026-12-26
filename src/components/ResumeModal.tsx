@@ -46,16 +46,16 @@ export function ResumeModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] perspective-1200"
           role="dialog"
           aria-modal="true"
           aria-label="Resume Preview"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 14 }}
+            initial={{ opacity: 0, scale: 0.94, y: 24, rotateX: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 14, rotateX: -4 }}
             transition={{ type: "spring", stiffness: 280, damping: 26 }}
             className={`w-full max-w-5xl ${
               mobileShowInline ? "h-[90dvh]" : "max-h-[92dvh] md:h-[90dvh]"

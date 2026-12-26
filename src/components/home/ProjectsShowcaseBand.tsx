@@ -172,10 +172,26 @@ function TiltProjectCard({
 
   return (
     <motion.article
-      initial={staticMode ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={
+        staticMode
+          ? false
+          : {
+              opacity: 0,
+              y: 28,
+              rotateY: index % 2 === 0 ? -7 : 7,
+              rotateX: 7,
+              scale: 0.96,
+            }
+      }
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        rotateY: 0,
+        rotateX: 0,
+        scale: 1,
+      }}
       viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.55, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.65, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
       onMouseMove={interactive ? handleMove : undefined}
       onMouseLeave={interactive ? handleLeave : undefined}
       style={
@@ -187,7 +203,7 @@ function TiltProjectCard({
             }
           : undefined
       }
-      className="group relative rounded-3xl glass-surface hover:border-[#F97316]/45 overflow-hidden flex flex-col justify-between transition-colors duration-300"
+      className="group relative preserve-3d rounded-3xl glass-surface hover:border-[#F97316]/45 overflow-hidden flex flex-col justify-between transition-colors duration-300"
     >
       {interactive && (
         <motion.div
@@ -202,11 +218,18 @@ function TiltProjectCard({
         type="button"
         onClick={() => onSelect(project)}
         aria-label={`Open ${project.shortTitle} case study`}
-        className="relative h-48 sm:h-56 lg:h-60 w-full overflow-hidden border-b border-white/[0.06] cursor-pointer text-left block"
+        className="relative preserve-3d h-48 sm:h-56 lg:h-60 w-full overflow-hidden border-b border-white/[0.06] cursor-pointer text-left block"
       >
-        <ProjectCardArtwork project={project} />
+        <div className="w-full h-full sm:group-hover:[transform:translateZ(18px)] transition-transform duration-500">
+          <ProjectCardArtwork project={project} />
+        </div>
 
-        <div className="absolute top-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between gap-2">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-full sm:group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12"
+        />
+
+        <div className="absolute top-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between gap-2 sm:group-hover:[transform:translateZ(30px)] transition-transform duration-500">
           <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F97316] to-[#D97706] text-[#06070A] font-mono text-xs font-bold flex items-center justify-center shadow-[0_6px_18px_rgba(249,115,22,0.45)]">
             {project.index}
           </span>
@@ -376,16 +399,16 @@ export function ProjectsShowcaseBand({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] perspective-1200"
             role="dialog"
             aria-modal="true"
             aria-label={`${selectedProject.title} details`}
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              initial={{ opacity: 0, scale: 0.94, y: 22, rotateX: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12, rotateX: -4 }}
               transition={{ type: "spring", stiffness: 280, damping: 26 }}
               className="w-full max-w-2xl rounded-3xl glass-surface bg-[#0C0F14]/95 p-5 sm:p-8 space-y-5 shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain"
               onClick={(e) => e.stopPropagation()}

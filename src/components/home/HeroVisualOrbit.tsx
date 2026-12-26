@@ -70,51 +70,93 @@ export function HeroVisualOrbit({
         }
         className="relative w-full h-full flex items-end justify-center preserve-3d"
       >
-        {/* Floating 3D Tumbling Glass Cube */}
+        {/* Dual-Core 3D Holographic Glass Tesseract Cube */}
         <motion.div
           aria-hidden="true"
           animate={staticMode ? undefined : { y: [-8, 10, -8] }}
           transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
           className="hidden sm:block absolute top-10 left-4 lg:left-2 z-20 perspective-800 pointer-events-none"
-          style={interactive ? { transform: "translateZ(60px)" } : undefined}
+          style={interactive ? { transform: "translateZ(68px)" } : undefined}
         >
-          <motion.div
-            animate={
-              staticMode
-                ? undefined
-                : {
-                    rotateX: [-22, 338],
-                    rotateY: [32, 392],
-                  }
-            }
-            transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-            className="relative w-12 h-12 preserve-3d"
-          >
-            <div
-              className="absolute inset-0 border border-white/45 bg-gradient-to-br from-white/20 via-transparent to-[#F97316]/35 backdrop-blur-[2px]"
-              style={{ transform: "translateZ(24px)" }}
-            />
-            <div
-              className="absolute inset-0 border border-[#F59E0B]/35 bg-[#F97316]/12"
-              style={{ transform: "rotateY(180deg) translateZ(24px)" }}
-            />
-            <div
-              className="absolute inset-0 border border-[#F97316]/55 bg-gradient-to-b from-[#FBBF24]/25 to-[#F97316]/40"
-              style={{ transform: "rotateY(90deg) translateZ(24px)" }}
-            />
-            <div
-              className="absolute inset-0 border border-white/25 bg-white/5"
-              style={{ transform: "rotateY(-90deg) translateZ(24px)" }}
-            />
-            <div
-              className="absolute inset-0 border border-white/50 bg-white/15"
-              style={{ transform: "rotateX(90deg) translateZ(24px)" }}
-            />
-            <div
-              className="absolute inset-0 border border-[#F97316]/45 bg-[#F97316]/25"
-              style={{ transform: "rotateX(-90deg) translateZ(24px)" }}
-            />
-          </motion.div>
+          <div className="relative w-12 h-12 flex items-center justify-center preserve-3d">
+            {/* Outer Glass Cube */}
+            <motion.div
+              animate={
+                staticMode
+                  ? undefined
+                  : {
+                      rotateX: [-22, 338],
+                      rotateY: [32, 392],
+                    }
+              }
+              transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+              className="relative w-12 h-12 preserve-3d"
+            >
+              <div
+                className="absolute inset-0 border border-white/45 bg-gradient-to-br from-white/20 via-transparent to-[#F97316]/35 backdrop-blur-[2px]"
+                style={{ transform: "translateZ(24px)" }}
+              />
+              <div
+                className="absolute inset-0 border border-[#F59E0B]/35 bg-[#F97316]/12"
+                style={{ transform: "rotateY(180deg) translateZ(24px)" }}
+              />
+              <div
+                className="absolute inset-0 border border-[#F97316]/55 bg-gradient-to-b from-[#FBBF24]/25 to-[#F97316]/40"
+                style={{ transform: "rotateY(90deg) translateZ(24px)" }}
+              />
+              <div
+                className="absolute inset-0 border border-white/25 bg-white/5"
+                style={{ transform: "rotateY(-90deg) translateZ(24px)" }}
+              />
+              <div
+                className="absolute inset-0 border border-white/50 bg-white/15"
+                style={{ transform: "rotateX(90deg) translateZ(24px)" }}
+              />
+              <div
+                className="absolute inset-0 border border-[#F97316]/45 bg-[#F97316]/25"
+                style={{ transform: "rotateX(-90deg) translateZ(24px)" }}
+              />
+            </motion.div>
+
+            {/* Inner Counter-Rotating Amber Energy Core */}
+            <motion.div
+              animate={
+                staticMode
+                  ? undefined
+                  : {
+                      rotateX: [45, -315],
+                      rotateY: [-45, -405],
+                    }
+              }
+              transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+              className="absolute w-4 h-4 preserve-3d"
+            >
+              <div
+                className="absolute inset-0 bg-gradient-to-br from-[#FDE68A] to-[#F97316] opacity-90 shadow-[0_0_12px_rgba(249,115,22,0.85)]"
+                style={{ transform: "translateZ(8px)" }}
+              />
+              <div
+                className="absolute inset-0 bg-[#F59E0B]/80"
+                style={{ transform: "rotateY(180deg) translateZ(8px)" }}
+              />
+              <div
+                className="absolute inset-0 bg-[#F97316]/85"
+                style={{ transform: "rotateY(90deg) translateZ(8px)" }}
+              />
+              <div
+                className="absolute inset-0 bg-[#FBBF24]/85"
+                style={{ transform: "rotateY(-90deg) translateZ(8px)" }}
+              />
+              <div
+                className="absolute inset-0 bg-[#FDE68A]/90"
+                style={{ transform: "rotateX(90deg) translateZ(8px)" }}
+              />
+              <div
+                className="absolute inset-0 bg-[#EA580C]/90"
+                style={{ transform: "rotateX(-90deg) translateZ(8px)" }}
+              />
+            </motion.div>
+          </div>
         </motion.div>
 
         {/* True 3D Nested Orbital Rings (Containment-safe across 320px to 4K) */}
@@ -167,7 +209,7 @@ export function HeroVisualOrbit({
             </motion.div>
           </div>
 
-          {/* Plane 3: Inner Warm Amber Halo Orbit */}
+          {/* Plane 3: Inner Dashed Telemetry Gyroscope Orbit */}
           <div
             className="absolute w-[200px] h-[200px] min-[390px]:w-[250px] min-[390px]:h-[250px] sm:w-[355px] sm:h-[355px] preserve-3d"
             style={{ transform: "rotateX(58deg) rotateY(10deg)" }}
@@ -177,9 +219,11 @@ export function HeroVisualOrbit({
               transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
               className="relative w-full h-full rounded-full"
               style={{
-                border: "1.5px solid rgba(245, 158, 11, 0.48)",
+                border: "1.5px dashed rgba(245, 158, 11, 0.52)",
               }}
-            />
+            >
+              <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2 h-2 rounded-full bg-[#F97316] shadow-[0_0_10px_2px_rgba(249,115,22,0.9)]" />
+            </motion.div>
           </div>
         </motion.div>
 

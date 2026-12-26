@@ -53,15 +53,32 @@ export function ClosingCtaFooter({
         className="absolute -bottom-24 left-0 w-[340px] sm:w-[560px] h-[200px] sm:h-[240px] bg-[radial-gradient(ellipse_at_bottom_left,rgba(249,115,22,0.42),rgba(245,158,11,0.12)_55%,transparent_75%)] blur-2xl pointer-events-none"
       />
 
-      <div className="relative z-10 max-w-[1260px] 2xl:max-w-[1360px] mx-auto px-4 min-[390px]:px-5 sm:px-8 space-y-8">
+      <div className="relative z-10 max-w-[1260px] 2xl:max-w-[1360px] mx-auto px-4 min-[390px]:px-5 sm:px-8 space-y-8 perspective-1200">
         <motion.div
-          initial={staticMode ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={
+            staticMode
+              ? false
+              : { opacity: 0, y: 28, rotateX: 8, scale: 0.97 }
+          }
+          whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           onMouseMove={interactive ? handleMouseMove : undefined}
+          style={{ transformOrigin: "center bottom" }}
           className="group relative rounded-3xl glass-surface px-5 py-8 sm:px-10 sm:py-11 overflow-hidden hover:border-[#F97316]/40 transition-colors"
         >
+          {/* Floating 3D Orbital Accent Ring */}
+          <div
+            aria-hidden="true"
+            className="hidden sm:block pointer-events-none absolute -top-24 -right-24 w-72 h-72 opacity-40"
+            style={{ transform: "rotateX(65deg) rotateY(-20deg)" }}
+          >
+            <motion.div
+              animate={staticMode ? undefined : { rotateZ: 360 }}
+              transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+              className="w-full h-full rounded-full border border-[#F97316]/50"
+            />
+          </div>
           {interactive && (
             <motion.div
               aria-hidden="true"

@@ -16,6 +16,7 @@ import { CertificationsBand } from "./CertificationsBand";
 import { ClosingCtaFooter } from "./ClosingCtaFooter";
 import { ContactModal } from "./ContactModal";
 import { CommandPalette } from "./CommandPalette";
+import { ScrollSpatialHUD } from "./ScrollSpatialHUD";
 
 export function HomePageClient() {
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -68,6 +69,7 @@ export function HomePageClient() {
   return (
     <MotionConfig reducedMotion={calmMode ? "always" : "user"}>
       <div className="min-h-screen bg-[#06070A] text-[#F7F4ED] relative overflow-x-clip">
+        <ScrollSpatialHUD calmMode={calmMode} />
         <HomeHeader
           onPreviewResume={handleOpenResume}
           onOpenContact={() => setContactOpen(true)}

@@ -74,10 +74,14 @@ function TiltGlassPanel({
   return (
     <motion.div
       id={id}
-      initial={staticMode ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={
+        staticMode
+          ? false
+          : { opacity: 0, y: 30, rotateX: 9, scale: 0.97 }
+      }
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] }}
       onMouseMove={interactive ? handleMouseMove : undefined}
       onMouseLeave={interactive ? handleMouseLeave : undefined}
       style={
@@ -87,7 +91,7 @@ function TiltGlassPanel({
               rotateY,
               transformStyle: "preserve-3d",
             }
-          : undefined
+          : { transformOrigin: "center bottom" }
       }
       className={`group relative rounded-3xl glass-surface overflow-hidden transition-colors duration-300 hover:border-[#F97316]/40 ${className}`}
     >
@@ -354,8 +358,11 @@ export function ExperienceAndBeyondBand({
               </p>
             </div>
 
-            <div className="relative z-20 flex items-end justify-between gap-3 pt-4 border-t border-white/[0.06]">
-              <div className="pb-2">
+            <div className="relative z-20 flex items-end justify-between gap-3 pt-4 border-t border-white/[0.06] preserve-3d">
+              <div
+                style={interactive ? { transform: "translateZ(46px)" } : undefined}
+                className="pb-2"
+              >
                 <span className="block text-[11px] font-mono uppercase tracking-wider text-[#9CA3AF] mb-1">
                   Signed
                 </span>
@@ -364,18 +371,39 @@ export function ExperienceAndBeyondBand({
                 </span>
               </div>
 
-              <div className="relative w-36 min-[390px]:w-44 sm:w-48 h-40 min-[390px]:h-48 sm:h-52 flex items-end justify-center shrink-0">
-                <motion.div
+              <div className="relative w-36 min-[390px]:w-44 sm:w-48 h-40 min-[390px]:h-48 sm:h-52 flex items-end justify-center shrink-0 perspective-800 preserve-3d">
+                {/* 3D Precessing Gyroscope Ring behind portrait */}
+                <div
                   aria-hidden="true"
-                  animate={staticMode ? undefined : { rotate: 360 }}
-                  transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-                  className="absolute right-0 bottom-0 w-36 min-[390px]:w-44 h-36 min-[390px]:h-44 rounded-full border-r-2 border-t-2 border-[#F97316]/75 shadow-[0_0_28px_rgba(249,115,22,0.32)] pointer-events-none"
-                />
+                  className="absolute right-0 bottom-0 w-36 min-[390px]:w-44 h-36 min-[390px]:h-44 preserve-3d pointer-events-none"
+                  style={{ transform: "rotateX(58deg) rotateY(-18deg) translateZ(-16px)" }}
+                >
+                  <motion.div
+                    animate={staticMode ? undefined : { rotateZ: 360 }}
+                    transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+                    className="relative w-full h-full rounded-full border-2 border-[#F97316]/75 shadow-[0_0_28px_rgba(249,115,22,0.35)]"
+                  >
+                    <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#FDE68A] shadow-[0_0_12px_2px_rgba(249,115,22,0.95)]" />
+                  </motion.div>
+                </div>
+
+                {/* Secondary Outer Counter-Orbit */}
+                <div
+                  aria-hidden="true"
+                  className="absolute right-0 bottom-0 w-40 min-[390px]:w-48 h-40 min-[390px]:h-48 preserve-3d pointer-events-none"
+                  style={{ transform: "rotateX(68deg) rotateY(18deg) translateZ(-28px)" }}
+                >
+                  <motion.div
+                    animate={staticMode ? undefined : { rotateZ: -360 }}
+                    transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+                    className="w-full h-full rounded-full border border-white/15"
+                  />
+                </div>
 
                 <motion.div
-                  whileHover={interactive ? { scale: 1.04, y: -4 } : undefined}
-                  transition={{ duration: 0.35 }}
-                  style={interactive ? { transform: "translateZ(30px)" } : undefined}
+                  whileHover={interactive ? { scale: 1.05, y: -6 } : undefined}
+                  transition={{ type: "spring", stiffness: 240, damping: 20 }}
+                  style={interactive ? { transform: "translateZ(36px)" } : undefined}
                   className="relative w-36 min-[390px]:w-44 sm:w-48 h-40 min-[390px]:h-48 sm:h-52 z-10"
                 >
                   <Image

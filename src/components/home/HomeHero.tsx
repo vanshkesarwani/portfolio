@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import {
   motion,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
+  useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
@@ -34,6 +35,15 @@ export function HomeHero({
   const prefersReduced = useReducedMotion();
   const interactive = useInteractiveTiltEnabled(calmMode);
   const staticMode = Boolean(prefersReduced) || calmMode;
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const scrollTiltX = useTransform(scrollYProgress, [0, 1], [0, 8]);
+  const scrollScale = useTransform(scrollYProgress, [0, 1], [1, 0.965]);
+  const scrollDepthY = useTransform(scrollYProgress, [0, 1], [0, 26]);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -70,9 +80,10 @@ export function HomeHero({
   return (
     <section
       id="hero"
+      ref={heroRef}
       onMouseMove={interactive ? handleMouseMove : undefined}
       onMouseLeave={interactive ? handleMouseLeave : undefined}
-      className="relative pt-24 pb-8 sm:pt-28 lg:pt-28 lg:pb-10 overflow-x-clip"
+      className="relative pt-24 pb-8 sm:pt-28 lg:pt-28 lg:pb-10 overflow-x-clip perspective-1200"
     >
       {/* Dynamic Cursor-Tracked Ambient Spotlight */}
       {interactive && (
@@ -95,7 +106,19 @@ export function HomeHero({
         className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_40%,#000_25%,transparent_100%)] pointer-events-none"
       />
 
-      <div className="relative z-10 max-w-[1260px] 2xl:max-w-[1360px] mx-auto px-4 min-[390px]:px-5 sm:px-8">
+      <motion.div
+        style={
+          staticMode
+            ? undefined
+            : {
+                rotateX: scrollTiltX,
+                scale: scrollScale,
+                y: scrollDepthY,
+                transformOrigin: "center top",
+              }
+        }
+        className="relative z-10 max-w-[1260px] 2xl:max-w-[1360px] mx-auto px-4 min-[390px]:px-5 sm:px-8"
+      >
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           {/* Left Hero Column */}
           <div className="lg:col-span-6 space-y-5 sm:space-y-6">
@@ -113,20 +136,28 @@ export function HomeHero({
               <span className="tracking-wide">{portfolioData.personal.availability}</span>
             </motion.div>
 
-            {/* Fluid Editorial Serif Headline */}
+            {/* Fluid Editorial Serif Headline (3D Perspective Stagger Unfold) */}
             <h1 className="font-[family-name:var(--font-editorial)] font-bold text-[clamp(2.25rem,9.4vw,4.625rem)] leading-[0.98] tracking-[-0.02em] text-[#F7F4ED] perspective-800">
               <motion.span
-                initial={staticMode ? false : { opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+                initial={
+                  staticMode
+                    ? false
+                    : { opacity: 0, y: 28, rotateX: 38 }
+                }
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ duration: 0.7, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
                 className="block origin-bottom"
               >
                 I Turn Ideas
               </motion.span>
               <motion.span
-                initial={staticMode ? false : { opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                initial={
+                  staticMode
+                    ? false
+                    : { opacity: 0, y: 28, rotateX: 38 }
+                }
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ duration: 0.7, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
                 className="block origin-bottom"
               >
                 Into{" "}
@@ -135,9 +166,13 @@ export function HomeHero({
                 </span>
               </motion.span>
               <motion.span
-                initial={staticMode ? false : { opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                initial={
+                  staticMode
+                    ? false
+                    : { opacity: 0, y: 28, rotateX: 38 }
+                }
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ duration: 0.7, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
                 className="relative inline-block origin-bottom"
               >
                 Experiences.
@@ -267,7 +302,7 @@ export function HomeHero({
             />
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

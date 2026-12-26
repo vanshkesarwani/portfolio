@@ -139,10 +139,14 @@ function TiltBentoCard({
 
   return (
     <motion.div
-      initial={staticMode ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      initial={
+        staticMode
+          ? false
+          : { opacity: 0, y: 30, rotateX: 9, scale: 0.97 }
+      }
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] }}
       onMouseMove={interactive ? handleMouseMove : undefined}
       onMouseLeave={interactive ? handleMouseLeave : undefined}
       style={
@@ -152,7 +156,7 @@ function TiltBentoCard({
               rotateY,
               transformStyle: "preserve-3d",
             }
-          : undefined
+          : { transformOrigin: "center bottom" }
       }
       className={`group relative rounded-3xl glass-surface overflow-hidden transition-colors duration-300 hover:border-[#F97316]/35 ${className}`}
     >
@@ -415,39 +419,59 @@ export function AboutAndSkillsBand({
               </p>
             </motion.div>
 
-            {/* Right 3x3 Interactive 3D Skill Cards */}
-            <div className="lg:col-span-8 grid grid-cols-3 gap-2.5 sm:gap-4 perspective-800">
-              {portfolioData.homeSkills.map((skill, idx) => (
-                <motion.div
-                  key={skill.id}
-                  initial={staticMode ? false : { opacity: 0, y: 18, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: idx * 0.04,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  whileHover={
-                    interactive
-                      ? {
-                          y: -6,
-                          rotateX: 6,
-                          rotateY: -4,
-                          transition: { duration: 0.2 },
-                        }
-                      : undefined
-                  }
-                  className="group relative rounded-2xl bg-[#06070A]/80 border border-white/[0.08] p-3 sm:p-5 flex flex-col items-center justify-center text-center gap-2 sm:gap-3 hover:border-[#F97316]/55 hover:bg-[#0C0F14] hover:shadow-[0_14px_32px_rgba(249,115,22,0.12)] transition-all"
-                >
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#0C0F14] border border-white/10 flex items-center justify-center shadow-inner group-hover:scale-110 group-hover:border-[#F97316]/50 transition-all duration-300">
-                    <SkillIconGlyph id={skill.id} />
-                  </div>
-                  <span className="text-[11px] sm:text-[13px] leading-tight font-medium text-[#D1D5DB] group-hover:text-[#F7F4ED] transition-colors">
-                    {skill.label}
-                  </span>
-                </motion.div>
-              ))}
+            {/* Right 3x3 Interactive 3D Matrix Cards */}
+            <div className="lg:col-span-8 grid grid-cols-3 gap-2.5 sm:gap-4 perspective-1200">
+              {portfolioData.homeSkills.map((skill, idx) => {
+                const waveDelay = ((idx % 3) + Math.floor(idx / 3)) * 0.065;
+                return (
+                  <motion.div
+                    key={skill.id}
+                    initial={
+                      staticMode
+                        ? false
+                        : {
+                            opacity: 0,
+                            y: 24,
+                            rotateX: 20,
+                            rotateY: -16,
+                            scale: 0.9,
+                          }
+                    }
+                    whileInView={{
+                      opacity: 1,
+                      y: 0,
+                      rotateX: 0,
+                      rotateY: 0,
+                      scale: 1,
+                    }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.55,
+                      delay: waveDelay,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    whileHover={
+                      interactive
+                        ? {
+                            y: -8,
+                            rotateX: 10,
+                            rotateY: -8,
+                            scale: 1.03,
+                            transition: { type: "spring", stiffness: 320, damping: 20 },
+                          }
+                        : undefined
+                    }
+                    className="group relative preserve-3d rounded-2xl bg-[#06070A]/80 border border-white/[0.08] p-3 sm:p-5 flex flex-col items-center justify-center text-center gap-2 sm:gap-3 hover:border-[#F97316]/55 hover:bg-[#0C0F14] hover:shadow-[0_18px_38px_rgba(249,115,22,0.16)] transition-colors"
+                  >
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#0C0F14] border border-white/10 flex items-center justify-center shadow-inner sm:group-hover:[transform:translateZ(24px)_scale(1.1)] group-hover:border-[#F97316]/55 group-hover:shadow-[0_10px_22px_rgba(249,115,22,0.25)] transition-all duration-300">
+                      <SkillIconGlyph id={skill.id} />
+                    </div>
+                    <span className="text-[11px] sm:text-[13px] leading-tight font-medium text-[#D1D5DB] group-hover:text-[#F7F4ED] sm:group-hover:[transform:translateZ(14px)] transition-all duration-300">
+                      {skill.label}
+                    </span>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>

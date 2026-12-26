@@ -221,11 +221,19 @@ export function CertificationsBand({ calmMode }: CertificationsBandProps) {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeCert.id}
-                initial={staticMode ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={staticMode ? undefined : { opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
-                className="relative z-10 flex-1 flex flex-col justify-between gap-7"
+                initial={
+                  staticMode
+                    ? false
+                    : { opacity: 0, rotateY: -14, rotateX: 5, scale: 0.96, y: 10 }
+                }
+                animate={{ opacity: 1, rotateY: 0, rotateX: 0, scale: 1, y: 0 }}
+                exit={
+                  staticMode
+                    ? undefined
+                    : { opacity: 0, rotateY: 14, rotateX: -4, scale: 0.96, y: -8 }
+                }
+                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 flex-1 flex flex-col justify-between gap-7 preserve-3d"
               >
                 {/* Top Credential Seal & Metadata */}
                 <div className="space-y-5">
@@ -308,16 +316,16 @@ export function CertificationsBand({ calmMode }: CertificationsBandProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] perspective-1200"
             role="dialog"
             aria-modal="true"
             aria-label={`${previewCert.title} certificate preview`}
             onClick={() => setPreviewCert(null)}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 14 }}
+              initial={{ opacity: 0, scale: 0.94, y: 24, rotateX: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 14, rotateX: -4 }}
               transition={{ type: "spring", stiffness: 280, damping: 26 }}
               className="w-full max-w-4xl h-[88dvh] flex flex-col rounded-3xl glass-surface bg-[#0C0F14]/95 overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
