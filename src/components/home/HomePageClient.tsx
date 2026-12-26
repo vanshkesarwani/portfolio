@@ -12,6 +12,7 @@ import { KineticMarquee } from "./KineticMarquee";
 import { AboutAndSkillsBand } from "./AboutAndSkillsBand";
 import { ProjectsShowcaseBand } from "./ProjectsShowcaseBand";
 import { ExperienceAndBeyondBand } from "./ExperienceAndBeyondBand";
+import { CertificationsBand } from "./CertificationsBand";
 import { ClosingCtaFooter } from "./ClosingCtaFooter";
 import { ContactModal } from "./ContactModal";
 import { CommandPalette } from "./CommandPalette";
@@ -79,6 +80,7 @@ export function HomePageClient() {
             calmMode={calmMode}
           />
           <ExperienceAndBeyondBand calmMode={calmMode} />
+          <CertificationsBand calmMode={calmMode} />
         </main>
 
         <ClosingCtaFooter

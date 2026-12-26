@@ -108,10 +108,10 @@ I build production full-stack web platforms using **Next.js / MERN Stack**, cros
   - *Amity University Lucknow (2022 – 2025)* · **CGPA: 8.61**
 
 ### Certifications
-- **Full Stack Web Development** — *Apna College*
-- **Data Structures & Algorithms in Java** — *Apna College*
-- **Ultimate Job-Ready AI-Powered Data Analytics Course** — *CodeWithHarry*
-- **VastoraTech Internship Certificate** — *Vastora Tech Pvt. Ltd.*
+- **Full Stack Web Development** — *Apna College* ([View Certificate](https://drive.google.com/file/d/1ThsvI_blLCtd-6mlK_5YdjeSXW8d1PB4/view))
+- **AI-Powered Data Analytics** — *CodeWithHarry* ([View Certificate](https://drive.google.com/file/d/1leWI4uJOYaAxvqI8bp8SbK-xOer44viY/view))
+- **Data Structures & Algorithms in Java** — *Apna College* ([View Certificate](https://drive.google.com/file/d/1Y5EcrUWaGN70JJUh_M1-h54jSyw9-v8S/view))
+- **Associate Software Engineer — Internship Certificate** — *Vastora Tech Pvt. Ltd.* ([View Certificate](https://drive.google.com/file/d/12jk7po1nFPBnFoHImH_tD0FrarevTA8e/view))
 
 ---
 

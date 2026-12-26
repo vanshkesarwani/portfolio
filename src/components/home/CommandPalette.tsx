@@ -119,6 +119,15 @@ export function CommandPalette({
         run: () => jump("beyond"),
       },
       {
+        id: "nav-certifications",
+        group: "Navigate",
+        label: "Go to 05. Certifications & Credentials",
+        hint: "#certifications",
+        keywords: "certifications certificates apna college codewithharry vastora",
+        Icon: Compass,
+        run: () => jump("certifications"),
+      },
+      {
         id: "act-contact",
         group: "Actions",
         label: "Open Contact Form",

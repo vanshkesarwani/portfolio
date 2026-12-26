@@ -15,6 +15,7 @@ import {
   Award,
   Briefcase,
   Building2,
+  ExternalLink,
   GraduationCap,
   Sparkles,
 } from "lucide-react";
@@ -259,6 +260,17 @@ export function ExperienceAndBeyondBand({
                             {tech}
                           </span>
                         ))}
+                      </div>
+                      <div className="pt-2">
+                        <a
+                          href="https://drive.google.com/file/d/12jk7po1nFPBnFoHImH_tD0FrarevTA8e/view"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F59E0B] hover:text-[#FBBF24] transition-colors"
+                        >
+                          <span>View Internship Certificate</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
                       </div>
                     </motion.div>
                   ))}

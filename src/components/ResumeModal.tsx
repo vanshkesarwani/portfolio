@@ -253,8 +253,15 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                     <ul className="list-disc pl-4 space-y-1 text-xs sm:text-sm text-[#1F2937]">
                       {portfolioData.certifications.map((cert) => (
                         <li key={cert.id}>
-                          <span className="font-semibold">{cert.title}</span> —{" "}
-                          {cert.issuer}
+                          <a
+                            href={cert.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold underline hover:text-[#2563EB]"
+                          >
+                            {cert.title}
+                          </a>{" "}
+                          — {cert.issuer}
                         </li>
                       ))}
                     </ul>

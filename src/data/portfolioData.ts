@@ -61,10 +61,14 @@ export interface EducationItem {
 
 export interface CertificationItem {
   id: string;
+  index: string;
   title: string;
   issuer: string;
   category: string;
   scope: string;
+  skills: string[];
+  url: string;
+  previewUrl: string;
 }
 
 export const portfolioData = {
@@ -460,31 +464,55 @@ export const portfolioData = {
   certifications: [
     {
       id: "apna-mern",
+      index: "01",
       title: "Full Stack Web Development",
       issuer: "Apna College",
       category: "MERN Stack & Backend Engineering",
-      scope: "React.js, Node.js, Express.js, MongoDB, REST APIs, Authentication, Git & GitHub",
-    },
-    {
-      id: "apna-dsa",
-      title: "Data Structures & Algorithms in Java",
-      issuer: "Apna College",
-      category: "Algorithmic Problem Solving",
-      scope: "Arrays, Recursion, Linked Lists, Trees, Graphs & Complexity Analysis",
+      scope:
+        "Comprehensive full-stack engineering covering responsive UI, REST APIs, database modeling, and production authentication workflows.",
+      skills: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "Git & GitHub"],
+      url: "https://drive.google.com/file/d/1ThsvI_blLCtd-6mlK_5YdjeSXW8d1PB4/view",
+      previewUrl:
+        "https://drive.google.com/file/d/1ThsvI_blLCtd-6mlK_5YdjeSXW8d1PB4/preview",
     },
     {
       id: "cwh-analytics",
-      title: "Ultimate Job-Ready AI-Powered Data Analytics Course",
+      index: "02",
+      title: "AI-Powered Data Analytics",
       issuer: "CodeWithHarry",
       category: "Data Analytics & AI Workflows",
-      scope: "Python, Pandas, NumPy, SQL, Power BI, Visualization & AI-Assisted Analysis",
+      scope:
+        "End-to-end data cleaning, exploratory analysis, SQL querying, BI dashboarding, and AI-assisted analytical workflows.",
+      skills: ["Python", "Pandas", "NumPy", "SQL", "Power BI", "AI Workflows"],
+      url: "https://drive.google.com/file/d/1leWI4uJOYaAxvqI8bp8SbK-xOer44viY/view",
+      previewUrl:
+        "https://drive.google.com/file/d/1leWI4uJOYaAxvqI8bp8SbK-xOer44viY/preview",
+    },
+    {
+      id: "apna-dsa",
+      index: "03",
+      title: "Data Structures & Algorithms in Java",
+      issuer: "Apna College",
+      category: "Algorithmic Problem Solving",
+      scope:
+        "Core computer science problem solving across recursion, dynamic structures, trees, graphs, and time/space optimization.",
+      skills: ["Java", "Arrays", "Linked Lists", "Trees", "Graphs", "Complexity"],
+      url: "https://drive.google.com/file/d/1Y5EcrUWaGN70JJUh_M1-h54jSyw9-v8S/view",
+      previewUrl:
+        "https://drive.google.com/file/d/1Y5EcrUWaGN70JJUh_M1-h54jSyw9-v8S/preview",
     },
     {
       id: "vastora-cert",
-      title: "VastoraTech Internship Certificate",
-      issuer: "VastoraTech",
+      index: "04",
+      title: "Associate Software Engineer — Internship",
+      issuer: "Vastora Tech Pvt. Ltd.",
       category: "Industry Internship Verification",
-      scope: "Associate Software Engineer Internship (September 2026 – December 2026) · MERN Stack & React Native",
+      scope:
+        "Verified industry internship completion (September 2026 – December 2026) building MERN Stack & React Native applications.",
+      skills: ["MERN Stack", "React Native", "MongoDB", "Express.js", "Node.js"],
+      url: "https://drive.google.com/file/d/12jk7po1nFPBnFoHImH_tD0FrarevTA8e/view",
+      previewUrl:
+        "https://drive.google.com/file/d/12jk7po1nFPBnFoHImH_tD0FrarevTA8e/preview",
     },
   ] satisfies CertificationItem[],
 };
