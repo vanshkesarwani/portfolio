@@ -95,7 +95,6 @@ export const portfolioData = {
       "FULL-STACK CRAFT",
       "AI & DATA",
       "3D INTERFACES",
-      "VASTORA TECH PVT. LTD.",
       "OPEN FOR COLLABS",
       "MERN & NEXT.JS",
       "REACT NATIVE",
