@@ -9,9 +9,13 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, Copy, FileText, Mail, Send } from "lucide-react";
+import { ArrowRight, Copy, FileText, Send } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
-import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
+import {
+  GithubIcon,
+  GmailHoverIcon,
+  LinkedinIcon,
+} from "@/components/BrandIcons";
 import { useInteractiveTiltEnabled } from "@/hooks/useFinePointer";
 import { MagneticWrapper } from "./MagneticButton";
 import { HeroVisualOrbit } from "./HeroVisualOrbit";
@@ -221,9 +225,9 @@ export function HomeHero({
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
                 title="GitHub"
-                className="w-11 h-11 rounded-xl glass-surface flex items-center justify-center text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/55 transition-all"
+                className="group w-11 h-11 rounded-xl glass-surface flex items-center justify-center text-[#9CA3AF] hover:text-white hover:border-white/40 hover:bg-[#181717] transition-all"
               >
-                <GithubIcon size={16} />
+                <GithubIcon size={17} />
               </a>
 
               <a
@@ -232,9 +236,9 @@ export function HomeHero({
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
                 title="LinkedIn"
-                className="w-11 h-11 rounded-xl glass-surface flex items-center justify-center text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/55 transition-all"
+                className="group w-11 h-11 rounded-xl glass-surface flex items-center justify-center text-[#9CA3AF] hover:border-[#0A66C2]/70 hover:bg-[#0A66C2]/15 transition-all"
               >
-                <LinkedinIcon size={16} />
+                <LinkedinIcon size={17} />
               </a>
 
               <button
@@ -244,9 +248,9 @@ export function HomeHero({
                 }
                 aria-label="Copy email address"
                 title={`Copy ${portfolioData.personal.contact.email}`}
-                className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl glass-surface text-xs font-mono text-[#D1D5DB] hover:text-[#F7F4ED] hover:border-[#F97316]/55 transition-all cursor-pointer"
+                className="group inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl glass-surface text-xs font-mono text-[#D1D5DB] hover:text-[#F7F4ED] hover:border-[#EA4335]/60 hover:bg-[#EA4335]/10 transition-all cursor-pointer"
               >
-                <Mail className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
+                <GmailHoverIcon size={16} className="text-[#F97316] shrink-0" />
                 <span className="hidden min-[390px]:inline">Copy Email</span>
                 <Copy className="w-3 h-3 text-[#9CA3AF]" />
               </button>

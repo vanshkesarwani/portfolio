@@ -277,9 +277,9 @@ function TiltProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.shortTitle} GitHub repository`}
-                className="w-11 h-11 rounded-full bg-[#06070A]/85 border border-white/12 flex items-center justify-center text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/55 transition-colors"
+                className="group w-11 h-11 rounded-full bg-[#06070A]/85 border border-white/12 flex items-center justify-center text-[#9CA3AF] hover:text-white hover:border-white/40 hover:bg-[#181717] transition-colors"
               >
-                <GithubIcon size={15} />
+                <GithubIcon size={16} />
               </a>
             )}
           </div>

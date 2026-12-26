@@ -7,9 +7,13 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "framer-motion";
-import { ArrowRight, ArrowUp, Copy, FileText, Heart, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUp, Copy, FileText, Heart, Sparkles } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
-import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
+import {
+  GithubIcon,
+  GmailHoverIcon,
+  LinkedinIcon,
+} from "@/components/BrandIcons";
 import { useInteractiveTiltEnabled } from "@/hooks/useFinePointer";
 import { MagneticWrapper } from "./MagneticButton";
 
@@ -110,18 +114,18 @@ export function ClosingCtaFooter({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="w-11 h-11 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:text-[#F7F4ED] hover:border-[#F97316]/60 transition-all"
+                    className="group w-11 h-11 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:text-white hover:border-white/40 hover:bg-[#181717] transition-all"
                   >
-                    <GithubIcon size={16} />
+                    <GithubIcon size={17} />
                   </a>
                   <a
                     href={portfolioData.personal.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="w-11 h-11 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:text-[#F7F4ED] hover:border-[#F97316]/60 transition-all"
+                    className="group w-11 h-11 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:border-[#0A66C2]/70 hover:bg-[#0A66C2]/15 transition-all"
                   >
-                    <LinkedinIcon size={16} />
+                    <LinkedinIcon size={17} />
                   </a>
                   <button
                     type="button"
@@ -130,9 +134,9 @@ export function ClosingCtaFooter({
                     }
                     aria-label="Copy email address"
                     title={`Copy ${portfolioData.personal.contact.email}`}
-                    className="w-11 h-11 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:text-[#F7F4ED] hover:border-[#F97316]/60 transition-all cursor-pointer"
+                    className="group w-11 h-11 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:border-[#EA4335]/60 hover:bg-[#EA4335]/10 transition-all cursor-pointer"
                   >
-                    <Mail className="w-4 h-4" />
+                    <GmailHoverIcon size={17} />
                   </button>
                   <button
                     type="button"
