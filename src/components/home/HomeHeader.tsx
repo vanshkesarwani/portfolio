@@ -14,9 +14,9 @@ const NAV_ITEMS = [
   { id: "hero", label: "Home", href: "#hero" },
   { id: "about", label: "About", href: "#about" },
   { id: "skills", label: "Skills", href: "#skills" },
-  { id: "projects", label: "Projects", href: "#projects" },
-  { id: "experience", label: "Experience", href: "#experience" },
-  { id: "contact", label: "Contact", href: "#contact" },
+  { id: "projects", label: "Work", href: "#projects" },
+  { id: "experience", label: "Journey", href: "#experience" },
+  { id: "certifications", label: "Credentials", href: "#certifications" },
 ];
 
 export function HomeHeader() {
