@@ -40,11 +40,12 @@
 
 ## 👨‍💻 About Vansh Kumar Kesarwani
 
-I am an **Associate Software Engineer** at **Vastora Tech Pvt. Ltd.**, BCA graduate (**8.61 CGPA**, Amity University Lucknow), and **MCA (Artificial Intelligence & Machine Learning)** scholar (**8.82 CGPA**, Amity University Online).
+I am an **Associate Software Engineer** (MERN Stack & React Native) with internship experience at **Vastora Tech Pvt. Ltd.**, a BCA graduate (**8.61 CGPA**, Amity University Lucknow), and an **MCA (Artificial Intelligence & Machine Learning)** scholar (**8.82 CGPA**, Amity University Online).
 
 I build production full-stack web platforms using **Next.js / MERN Stack**, cross-platform mobile experiences with **React Native**, and applied AI & data analytics pipelines using **Python, FastAPI, PyTorch, SQL, and Power BI**.
 
-- **Current Role:** Associate Software Engineer (Full-time) — Vastora Tech Pvt. Ltd.
+- **Experience:** Associate Software Engineer — Internship at Vastora Tech Pvt. Ltd. (September 2026 – December 2026)
+- **Target Roles:** Associate Software Engineer / MERN Stack Developer / Full Stack Engineer
 - **Core Focus:** MERN Stack, Next.js App Router, React Native, Applied AI & Data Analytics
 - **Location:** Pratapgarh, Uttar Pradesh, India (Open to Relocate / Remote / Hybrid / Onsite)
 
@@ -93,10 +94,8 @@ I build production full-stack web platforms using **Next.js / MERN Stack**, cros
 ## 💼 Work Experience
 
 ### **Vastora Tech Pvt. Ltd.**
-- **Associate Software Engineer — Full-time** *(December 2026 – Present)*
-  - Engineering production MERN Stack web platforms and React Native mobile applications across MongoDB, Express.js, React.js, and Node.js.
 - **Associate Software Engineer — Internship** *(September 2026 – December 2026)*
-  - Built full-stack MERN features, REST APIs, database integrations, and cross-platform React Native workflows.
+  - Built full-stack MERN Stack web platforms and React Native mobile features across MongoDB, Express.js, React.js, and Node.js with clean REST API and Git workflows.
 
 ---
 

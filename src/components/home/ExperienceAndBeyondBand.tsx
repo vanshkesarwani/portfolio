@@ -218,7 +218,13 @@ export function ExperienceAndBeyondBand({
                   </span>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-3.5">
+                <div
+                  className={
+                    experienceTimeline.positions.length > 1
+                      ? "grid sm:grid-cols-2 gap-3.5"
+                      : "space-y-3"
+                  }
+                >
                   {experienceTimeline.positions.map((pos, idx) => (
                     <motion.div
                       key={pos.title}
@@ -227,19 +233,32 @@ export function ExperienceAndBeyondBand({
                       viewport={{ once: true }}
                       transition={{ duration: 0.45, delay: idx * 0.08 }}
                       whileHover={interactive ? { y: -4 } : undefined}
-                      className="rounded-2xl bg-[#06070A]/80 border border-white/[0.08] hover:border-[#F97316]/50 p-4 space-y-2 transition-all"
+                      className="rounded-2xl bg-[#06070A]/80 border border-white/[0.08] hover:border-[#F97316]/50 p-4 sm:p-5 space-y-2.5 transition-all"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <Briefcase className="w-4 h-4 text-[#F59E0B] shrink-0" />
-                        <span className="font-mono text-[10.5px] text-[#F59E0B] bg-[#F59E0B]/10 px-2 py-0.5 rounded-md">
+                        <span className="font-mono text-[10.5px] text-[#F59E0B] bg-[#F59E0B]/10 px-2.5 py-0.5 rounded-md">
                           {pos.period}
                         </span>
                       </div>
-                      <div className="text-sm font-semibold text-[#F7F4ED] leading-snug">
+                      <div className="text-sm sm:text-base font-semibold text-[#F7F4ED] leading-snug">
                         {pos.title}
                       </div>
-                      <div className="text-[11px] text-[#9CA3AF]">
-                        {COMPANY_FULL_NAME}
+                      <div className="text-[11px] font-mono text-[#9CA3AF]">
+                        {COMPANY_FULL_NAME} · {experienceTimeline.location}
+                      </div>
+                      <p className="text-xs sm:text-[13px] text-[#D1D5DB]/85 leading-relaxed">
+                        {pos.summary}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {pos.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono bg-[#0C0F14] border border-white/10 text-[#D1D5DB]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
                       </div>
                     </motion.div>
                   ))}

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     template: "%s | Vansh Kumar Kesarwani",
   },
   description:
-    "Portfolio of Vansh Kumar Kesarwani — Associate Software Engineer at VastoraTech, MERN Stack Developer, React Native Developer, and AI & Machine Learning Enthusiast.",
+    "Portfolio of Vansh Kumar Kesarwani — Associate Software Engineer (VastoraTech Intern), MERN Stack Developer, React Native Developer, and AI & Machine Learning Enthusiast.",
   keywords: [
     "Vansh Kumar Kesarwani",
     "Associate Software Engineer",

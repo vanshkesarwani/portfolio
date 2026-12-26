@@ -105,7 +105,7 @@ export function CommandPalette({
         group: "Navigate",
         label: "Go to 03. Experience & Education",
         hint: "#experience",
-        keywords: "experience vastora tech internship full-time mca bca",
+        keywords: "experience vastora tech internship mca bca",
         Icon: Compass,
         run: () => jump("experience"),
       },

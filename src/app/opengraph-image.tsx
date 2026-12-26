@@ -37,7 +37,7 @@ export default function OpenGraphImage() {
             <span>VK</span>
             <span style={{ color: "#F97316" }}>.</span>
           </div>
-          <span>Associate Software Engineer · VastoraTech</span>
+          <span>MERN · React Native · AI &amp; ML</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>

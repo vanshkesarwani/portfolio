@@ -412,18 +412,20 @@ export const portfolioData = {
     location: "Onsite · Web & Mobile Engineering",
     positions: [
       {
-        title: "Associate Software Engineer — Full-time",
-        period: "December 2026 – Present",
-        summary:
-          "Engineering production MERN Stack web platforms and React Native mobile applications across MongoDB, Express.js, React.js, and Node.js.",
-        stack: ["MERN Stack", "React Native", "MongoDB", "Express.js", "React.js", "Node.js"],
-      },
-      {
         title: "Associate Software Engineer — Internship",
         period: "September 2026 – December 2026",
         summary:
-          "Completed intensive software engineering internship delivering full-stack MERN features, REST APIs, and cross-platform React Native workflows.",
-        stack: ["MERN Stack", "React Native", "REST APIs", "Git/GitHub"],
+          "Built full-stack MERN Stack web platforms and React Native mobile features across MongoDB, Express.js, React.js, and Node.js with clean REST API and Git workflows.",
+        stack: [
+          "MERN Stack",
+          "React Native",
+          "MongoDB",
+          "Express.js",
+          "React.js",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub",
+        ],
       },
     ],
   } satisfies ExperienceCompany,
