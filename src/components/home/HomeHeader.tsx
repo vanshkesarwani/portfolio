@@ -1,14 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
   useScroll,
   useSpring,
 } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
-import { portfolioData } from "@/data/portfolioData";
+import { ChevronDown, Download, Eye, FileText, Menu, X } from "lucide-react";
+import { portfolioData, ResumeTrack } from "@/data/portfolioData";
 
 const NAV_ITEMS = [
   { id: "hero", label: "Home", href: "#hero" },
@@ -19,10 +19,16 @@ const NAV_ITEMS = [
   { id: "certifications", label: "Certificates", href: "#certifications" },
 ];
 
-export function HomeHeader() {
+interface HomeHeaderProps {
+  onPreviewResume: (resumeId: ResumeTrack["id"]) => void;
+}
+
+export function HomeHeader({ onPreviewResume }: HomeHeaderProps) {
   const [activeId, setActiveId] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [resumeMenuOpen, setResumeMenuOpen] = useState(false);
+  const resumeMenuRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -55,13 +61,28 @@ export function HomeHeader() {
   }, []);
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!mobileOpen && !resumeMenuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        setResumeMenuOpen(false);
+      }
+    };
+    const onClickOutside = (e: MouseEvent) => {
+      if (
+        resumeMenuRef.current &&
+        !resumeMenuRef.current.contains(e.target as Node)
+      ) {
+        setResumeMenuOpen(false);
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [mobileOpen]);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClickOutside);
+    };
+  }, [mobileOpen, resumeMenuOpen]);
 
   return (
     <header
@@ -120,21 +141,105 @@ export function HomeHeader() {
           })}
         </nav>
 
-        {/* Right Controls: Download Resume, Mobile Menu */}
+        {/* Right Controls: Multi-Resume Selector Dropdown + Mobile Menu */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <a
-            href={portfolioData.personal.contact.resumePdf}
-            download="Vansh_Kumar_Kesarwani_Resume.pdf"
-            className="btn-shimmer group inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 sm:px-4 rounded-full text-xs font-medium text-[#F7F4ED] glass-surface hover:border-[#F97316]/60 hover:text-[#FBBF24] transition-all whitespace-nowrap"
-          >
-            <span className="min-[390px]:hidden">Resume</span>
-            <span className="hidden min-[390px]:inline">Download Resume</span>
-            <Download className="w-3.5 h-3.5 text-[#9CA3AF] group-hover:text-[#F97316] group-hover:translate-y-0.5 transition-all shrink-0" />
-          </a>
+          <div ref={resumeMenuRef} className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setResumeMenuOpen((p) => !p);
+                setMobileOpen(false);
+              }}
+              aria-expanded={resumeMenuOpen}
+              aria-haspopup="menu"
+              className="btn-shimmer group inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 sm:px-4 rounded-full text-xs font-medium text-[#F7F4ED] glass-surface hover:border-[#F97316]/60 hover:text-[#FBBF24] transition-all whitespace-nowrap cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
+              <span className="min-[390px]:hidden">Resumes</span>
+              <span className="hidden min-[390px]:inline">Download Resume</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-[#9CA3AF] transition-transform duration-200 shrink-0 ${
+                  resumeMenuOpen ? "rotate-180 text-[#F97316]" : ""
+                }`}
+              />
+            </button>
+
+            <AnimatePresence>
+              {resumeMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 26 }}
+                  role="menu"
+                  aria-label="Choose a resume to download or preview"
+                  className="absolute right-0 mt-2.5 w-[min(calc(100vw-2rem),380px)] rounded-2xl glass-surface bg-[#0C0F14]/95 border border-white/15 p-3 shadow-2xl z-50 space-y-2"
+                >
+                  <div className="flex items-center justify-between px-2 pt-1 pb-2 border-b border-white/[0.08]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F59E0B]">
+                      Select Role Resume (3 PDFs)
+                    </span>
+                    <FileText className="w-3.5 h-3.5 text-[#9CA3AF]" />
+                  </div>
+
+                  {portfolioData.resumes.map((item) => (
+                    <div
+                      key={item.id}
+                      role="menuitem"
+                      className="rounded-xl bg-[#06070A]/85 border border-white/[0.08] hover:border-[#F97316]/45 p-3 transition-colors space-y-2.5"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-[#F97316]/15 text-[#F97316] border border-[#F97316]/30 shrink-0">
+                              {item.badge}
+                            </span>
+                            <span className="text-xs sm:text-[13px] font-semibold text-[#F7F4ED] truncate">
+                              {item.role}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[#9CA3AF] mt-1 truncate">
+                            {item.nameLabel} · {item.subtitle}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={item.file}
+                          download={item.downloadName}
+                          onClick={() => setResumeMenuOpen(false)}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] hover:brightness-105 transition"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>Download PDF</span>
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setResumeMenuOpen(false);
+                            onPreviewResume(item.id);
+                          }}
+                          className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 rounded-lg text-xs font-medium bg-[#0C0F14] border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] transition cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5 text-[#F97316]" />
+                          <span>Preview</span>
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           <button
             type="button"
-            onClick={() => setMobileOpen((p) => !p)}
+            onClick={() => {
+              setMobileOpen((p) => !p);
+              setResumeMenuOpen(false);
+            }}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full glass-surface text-[#F7F4ED] cursor-pointer"

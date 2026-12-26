@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
-import { ProjectItem } from "@/data/portfolioData";
+import { ProjectItem, ResumeTrack } from "@/data/portfolioData";
 import { ResumeModal } from "@/components/ResumeModal";
 import { ProjectSimulatorModal } from "@/components/ProjectSimulatorModal";
 import { HomeHeader } from "./HomeHeader";
@@ -19,6 +19,8 @@ import { CommandPalette } from "./CommandPalette";
 
 export function HomePageClient() {
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [selectedResumeId, setSelectedResumeId] =
+    useState<ResumeTrack["id"]>("ase");
   const [contactOpen, setContactOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [calmMode, setCalmMode] = useState(false);
@@ -46,6 +48,11 @@ export function HomePageClient() {
     [handleNotify]
   );
 
+  const handleOpenResume = useCallback((resumeId: ResumeTrack["id"] = "ase") => {
+    setSelectedResumeId(resumeId);
+    setResumeOpen(true);
+  }, []);
+
   // Global ⌘K / Ctrl+K shortcut for Command Palette
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -61,18 +68,18 @@ export function HomePageClient() {
   return (
     <MotionConfig reducedMotion={calmMode ? "always" : "user"}>
       <div className="min-h-screen bg-[#06070A] text-[#F7F4ED] relative overflow-x-clip">
-        <HomeHeader />
+        <HomeHeader onPreviewResume={handleOpenResume} />
 
         <main>
           <HomeHero
             onOpenContact={() => setContactOpen(true)}
-            onOpenResume={() => setResumeOpen(true)}
+            onOpenResume={() => handleOpenResume("ase")}
             onCopy={handleCopy}
             calmMode={calmMode}
           />
           <KineticMarquee calmMode={calmMode} />
           <AboutAndSkillsBand
-            onKnowMore={() => setResumeOpen(true)}
+            onKnowMore={() => handleOpenResume("ase")}
             calmMode={calmMode}
           />
           <ProjectsShowcaseBand
@@ -85,7 +92,7 @@ export function HomePageClient() {
 
         <ClosingCtaFooter
           onOpenContact={() => setContactOpen(true)}
-          onOpenResume={() => setResumeOpen(true)}
+          onOpenResume={() => handleOpenResume("ase")}
           onCopy={handleCopy}
           calmMode={calmMode}
         />
@@ -93,7 +100,7 @@ export function HomePageClient() {
         <CommandPalette
           isOpen={paletteOpen}
           onClose={() => setPaletteOpen(false)}
-          onOpenResume={() => setResumeOpen(true)}
+          onOpenResume={() => handleOpenResume("ase")}
           onOpenContact={() => setContactOpen(true)}
           onCopy={handleCopy}
           calmMode={calmMode}
@@ -108,7 +115,12 @@ export function HomePageClient() {
           }}
         />
 
-        <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+        <ResumeModal
+          isOpen={resumeOpen}
+          selectedResumeId={selectedResumeId}
+          onSelectResumeId={setSelectedResumeId}
+          onClose={() => setResumeOpen(false)}
+        />
         <ContactModal
           isOpen={contactOpen}
           onClose={() => setContactOpen(false)}

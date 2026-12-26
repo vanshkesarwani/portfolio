@@ -142,30 +142,30 @@ export function CommandPalette({
       {
         id: "act-resume-preview",
         group: "Actions",
-        label: "Preview Resume (CV)",
-        hint: "In-app viewer",
-        keywords: "resume cv preview print",
+        label: "Preview & Switch Resumes (3 PDFs)",
+        hint: "ASE · AI/ML · Data Analyst",
+        keywords: "resume cv preview aiml data analyst associate software engineer",
         Icon: FileText,
         run: () => {
           handleClose();
           onOpenResume();
         },
       },
-      {
-        id: "act-resume-download",
-        group: "Actions",
-        label: "Download Resume PDF",
-        hint: "resume.pdf",
-        keywords: "download pdf resume cv",
+      ...portfolioData.resumes.map((track) => ({
+        id: `act-resume-dl-${track.id}`,
+        group: "Actions" as const,
+        label: `Download ${track.role} Resume`,
+        hint: track.downloadName,
+        keywords: `download pdf resume cv ${track.role.toLowerCase()} ${track.badge.toLowerCase()}`,
         Icon: Download,
         run: () => {
           handleClose();
           const a = document.createElement("a");
-          a.href = portfolioData.personal.contact.resumePdf;
-          a.download = "Vansh_Kumar_Kesarwani_Resume.pdf";
+          a.href = track.file;
+          a.download = track.downloadName;
           a.click();
         },
-      },
+      })),
       {
         id: "act-copy-email",
         group: "Actions",

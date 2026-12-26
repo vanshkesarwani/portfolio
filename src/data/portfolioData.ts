@@ -71,6 +71,16 @@ export interface CertificationItem {
   previewUrl: string;
 }
 
+export interface ResumeTrack {
+  id: "ase" | "aiml" | "analyst";
+  badge: string;
+  role: string;
+  nameLabel: string;
+  subtitle: string;
+  file: string;
+  downloadName: string;
+}
+
 export const portfolioData = {
   personal: {
     name: "Vansh Kumar Kesarwani",
@@ -515,4 +525,34 @@ export const portfolioData = {
         "https://drive.google.com/file/d/12jk7po1nFPBnFoHImH_tD0FrarevTA8e/preview",
     },
   ] satisfies CertificationItem[],
+
+  resumes: [
+    {
+      id: "ase",
+      badge: "SWE",
+      role: "Associate Software Engineer",
+      nameLabel: "Vansh Kumar Kesarwani",
+      subtitle: "React.js · React Native · Node.js · Express · MongoDB",
+      file: "/resumes/vansh-associate-software-engineer-resume.pdf",
+      downloadName: "Vansh_Kumar_Kesarwani_Associate_Software_Engineer_Resume.pdf",
+    },
+    {
+      id: "aiml",
+      badge: "AI / ML",
+      role: "AI & Machine Learning",
+      nameLabel: "Vansh K. Kesarwani",
+      subtitle: "LLMs · RAG · LangChain · PyTorch · FastAPI",
+      file: "/resumes/vansh-aiml-resume.pdf",
+      downloadName: "Vansh_K_Kesarwani_AI_ML_Resume.pdf",
+    },
+    {
+      id: "analyst",
+      badge: "DATA",
+      role: "Data Analyst",
+      nameLabel: "Vansh Kesarwani",
+      subtitle: "Python · SQL · Power BI · Pandas · Excel",
+      file: "/resumes/vansh-data-analyst-resume.pdf",
+      downloadName: "Vansh_Kesarwani_Data_Analyst_Resume.pdf",
+    },
+  ] satisfies ResumeTrack[],
 };
