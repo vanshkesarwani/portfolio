@@ -384,18 +384,18 @@ export function AboutAndSkillsBand({
             </div>
 
             {/* Action Row */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-white/[0.06] relative z-10">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/[0.06] relative z-10">
               <button
                 type="button"
                 onClick={onKnowMore}
-                className="btn-shimmer group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] shadow-[0_10px_28px_rgba(249,115,22,0.28)] hover:brightness-105 transition-all cursor-pointer"
+                className="btn-shimmer group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_10px_28px_rgba(249,115,22,0.28)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer"
               >
-                <span>Know More About Me</span>
+                <span>View Resume</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 
               <span className="text-xs text-[#9CA3AF]">
-                Full story, credentials &amp; CV preview
+                3 Role Resumes · PDF Preview
               </span>
             </div>
           </TiltBentoCard>

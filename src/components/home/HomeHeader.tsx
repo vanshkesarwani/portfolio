@@ -173,11 +173,11 @@ export function HomeHeader({
                 }}
                 aria-expanded={resumeMenuOpen}
                 aria-haspopup="menu"
-                className="btn-shimmer group inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-3.5 sm:px-4 rounded-full text-xs font-medium text-[#F7F4ED] glass-surface hover:border-[#F97316]/60 hover:text-[#FBBF24] transition-all whitespace-nowrap cursor-pointer"
+                aria-label="Download or preview resume"
+                className="btn-shimmer group inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] sm:min-h-[44px] px-3.5 sm:px-4 rounded-full text-xs font-semibold text-[#F7F4ED] glass-surface border border-white/15 hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
-                <span className="sm:hidden">Resume</span>
-                <span className="hidden sm:inline">Download Resume</span>
+                <span>Resume</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 text-[#9CA3AF] transition-transform duration-200 shrink-0 ${
                     resumeMenuOpen ? "rotate-180 text-[#F97316]" : ""
@@ -209,7 +209,7 @@ export function HomeHeader({
                     >
                       <div className="flex items-center justify-between px-1.5 pb-2 border-b border-white/[0.08]">
                         <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F59E0B]">
-                          Select Role Resume (3 PDFs)
+                          Choose Resume (3 PDFs)
                         </span>
                         <button
                           type="button"
@@ -247,10 +247,10 @@ export function HomeHeader({
                               href={item.file}
                               download={item.downloadName}
                               onClick={() => setResumeMenuOpen(false)}
-                              className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 rounded-lg text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] hover:brightness-105 transition"
+                              className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 hover:brightness-105 active:scale-[0.98] transition"
                             >
                               <Download className="w-3.5 h-3.5" />
-                              <span>Download PDF</span>
+                              <span>Download</span>
                             </a>
 
                             <button
@@ -259,10 +259,10 @@ export function HomeHeader({
                                 setResumeMenuOpen(false);
                                 onPreviewResume(item.id);
                               }}
-                              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 rounded-lg text-xs font-medium bg-[#0C0F14] border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] transition cursor-pointer"
+                              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 rounded-xl text-xs font-medium bg-[#0C0F14] border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.98] transition cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5 text-[#F97316]" />
-                              <span>Preview</span>
+                              <span>View</span>
                             </button>
                           </div>
                         </div>
@@ -424,9 +424,9 @@ export function HomeHeader({
                     setMobileOpen(false);
                     onOpenContact();
                   }}
-                  className="btn-shimmer w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] cursor-pointer"
+                  className="btn-shimmer w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 active:scale-[0.98] transition cursor-pointer"
                 >
-                  <span>Let&apos;s Connect</span>
+                  <span>Contact Me</span>
                   <Send className="w-3.5 h-3.5" />
                 </button>
 

@@ -151,9 +151,9 @@ export function ProjectSimulatorModal({
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-shimmer inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A]"
+                  className="btn-shimmer inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 active:scale-[0.98] transition"
                 >
-                  <span>Open Tab</span>
+                  <span>Open</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
 

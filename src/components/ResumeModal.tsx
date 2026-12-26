@@ -79,20 +79,20 @@ export function ResumeModal({
                 <a
                   href={activeResume.file}
                   download={activeResume.downloadName}
-                  className="hidden sm:inline-flex btn-shimmer items-center gap-1.5 min-h-[44px] px-4 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] hover:brightness-105 transition"
+                  className="hidden sm:inline-flex btn-shimmer items-center gap-1.5 min-h-[44px] px-4 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 hover:brightness-105 active:scale-[0.98] transition"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>Download PDF</span>
+                  <span>Download</span>
                 </a>
 
                 <a
                   href={activeResume.file}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-mono border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 transition"
+                  className="hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-4 py-1.5 rounded-full text-xs font-medium border border-white/15 bg-[#0C0F14] text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.98] transition"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Open Tab</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#F97316]" />
+                  <span>Open</span>
                 </a>
 
                 <button
@@ -153,9 +153,9 @@ export function ResumeModal({
                     <button
                       type="button"
                       onClick={() => setMobileShowInline(false)}
-                      className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-full text-xs font-mono border border-white/15 text-[#D1D5DB] hover:text-[#F7F4ED] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-full text-xs font-medium border border-white/15 bg-[#0C0F14] text-[#D1D5DB] hover:text-[#F7F4ED] active:scale-[0.98] cursor-pointer"
                     >
-                      Back to Summary
+                      Back
                     </button>
                     <a
                       href={activeResume.file}
@@ -203,10 +203,10 @@ export function ResumeModal({
                     <a
                       href={activeResume.file}
                       download={activeResume.downloadName}
-                      className="btn-shimmer w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] shadow-[0_10px_28px_rgba(249,115,22,0.28)]"
+                      className="btn-shimmer w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_10px_28px_rgba(249,115,22,0.28)] active:scale-[0.98] transition"
                     >
                       <Download className="w-4 h-4" />
-                      <span>Download {activeResume.role} PDF</span>
+                      <span>Download PDF</span>
                     </a>
 
                     <div className="grid grid-cols-2 gap-2.5">
@@ -214,10 +214,10 @@ export function ResumeModal({
                         href={activeResume.file}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#F7F4ED] hover:border-[#F97316]/60 transition"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.98] transition"
                       >
                         <ExternalLink className="w-3.5 h-3.5 text-[#F97316]" />
-                        <span>Open PDF</span>
+                        <span>Open</span>
                       </a>
 
                       <button
@@ -226,10 +226,10 @@ export function ResumeModal({
                           setFrameLoaded(true);
                           setMobileShowInline(true);
                         }}
-                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#D1D5DB] hover:border-[#F97316]/60 cursor-pointer transition"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#D1D5DB] hover:border-[#F97316]/60 active:scale-[0.98] cursor-pointer transition"
                       >
                         <Eye className="w-3.5 h-3.5 text-[#F59E0B]" />
-                        <span>Inline View</span>
+                        <span>Preview</span>
                       </button>
                     </div>
                   </div>

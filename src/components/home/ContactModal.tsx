@@ -164,9 +164,9 @@ export function ContactModal({ isOpen, onClose, onCopy }: ContactModalProps) {
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="min-h-[44px] px-5 py-2 rounded-full text-xs font-medium border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 transition-colors cursor-pointer"
+                  className="min-h-[44px] px-5 py-2 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.98] transition-colors cursor-pointer"
                 >
-                  Send Another
+                  Send Again
                 </button>
               </motion.div>
             ) : (
@@ -259,10 +259,10 @@ export function ContactModal({ isOpen, onClose, onCopy }: ContactModalProps) {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="btn-shimmer w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] shadow-[0_10px_28px_rgba(249,115,22,0.3)] hover:brightness-105 disabled:opacity-60 transition-all cursor-pointer"
+                  className="btn-shimmer w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_10px_28px_rgba(249,115,22,0.3)] hover:brightness-105 active:scale-[0.98] disabled:opacity-60 transition-all cursor-pointer"
                 >
                   <span>
-                    {status === "submitting" ? "Sending..." : "Send Message"}
+                    {status === "submitting" ? "Sending..." : "Send"}
                   </span>
                   <Send className="w-4 h-4" />
                 </button>

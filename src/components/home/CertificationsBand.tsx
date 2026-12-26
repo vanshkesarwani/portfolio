@@ -268,31 +268,31 @@ export function CertificationsBand({ calmMode }: CertificationsBandProps) {
                 </div>
 
                 {/* Bottom Action Controls */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-white/[0.08]">
-                  <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 pt-5 border-t border-white/[0.08]">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
                     <button
                       type="button"
                       onClick={() => setPreviewCert(activeCert)}
-                      className="btn-shimmer inline-flex items-center justify-center gap-2 min-h-[46px] px-5 sm:px-6 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] shadow-[0_10px_28px_rgba(249,115,22,0.3)] hover:brightness-105 transition-all cursor-pointer"
+                      className="btn-shimmer inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[46px] px-4 sm:px-6 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_10px_28px_rgba(249,115,22,0.3)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer"
                     >
-                      <Eye className="w-4 h-4" />
-                      <span>Preview Certificate</span>
+                      <Eye className="w-4 h-4 shrink-0" />
+                      <span>Preview</span>
                     </button>
 
                     <a
                       href={activeCert.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full text-xs sm:text-sm font-medium glass-surface text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] transition-all"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[46px] px-4 sm:px-5 rounded-full text-xs sm:text-sm font-medium glass-surface border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.98] transition-all"
                     >
-                      <span>Open in Drive</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Open Drive</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                     </a>
                   </div>
 
                   <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-[#9CA3AF]">
                     <Award className="w-4 h-4 text-[#F59E0B]" />
-                    <span>Google Drive Verified</span>
+                    <span>Verified Credential</span>
                   </div>
                 </div>
               </motion.div>
@@ -339,9 +339,9 @@ export function CertificationsBand({ calmMode }: CertificationsBandProps) {
                     href={previewCert.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-shimmer inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A]"
+                    className="btn-shimmer inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 active:scale-[0.98] transition"
                   >
-                    <span>Open Drive</span>
+                    <span>Open</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
 

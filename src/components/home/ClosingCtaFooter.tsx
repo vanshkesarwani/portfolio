@@ -95,7 +95,7 @@ export function ClosingCtaFooter({
                 <button
                   type="button"
                   onClick={onOpenContact}
-                  className="btn-shimmer group/cta w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] shadow-[0_12px_34px_rgba(249,115,22,0.34)] hover:shadow-[0_16px_42px_rgba(249,115,22,0.48)] hover:brightness-105 transition-all cursor-pointer"
+                  className="btn-shimmer group/cta w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_12px_34px_rgba(249,115,22,0.34)] hover:shadow-[0_16px_42px_rgba(249,115,22,0.48)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <span>Contact Me</span>
                   <ArrowRight className="w-4 h-4 group-hover/cta:translate-x-1 transition-transform" />
@@ -171,7 +171,7 @@ export function ClosingCtaFooter({
               onClick={() =>
                 onCopy(portfolioData.personal.contact.phone, "Phone copied")
               }
-              className="inline-flex items-center gap-1 min-h-[36px] font-mono text-[11px] text-[#9CA3AF] hover:text-[#F59E0B] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-full bg-[#0C0F14]/80 border border-white/10 font-mono text-[11px] text-[#D1D5DB] hover:border-[#F59E0B]/50 hover:text-[#F59E0B] active:scale-[0.98] transition-all cursor-pointer"
             >
               <Copy className="w-3 h-3" />
               <span>{portfolioData.personal.contact.phone}</span>
