@@ -91,14 +91,14 @@ export function ClosingCtaFooter({
             </div>
 
             <div className="lg:col-span-3 flex lg:justify-center">
-              <MagneticWrapper className="w-full sm:w-auto">
+              <MagneticWrapper>
                 <button
                   type="button"
                   onClick={onOpenContact}
-                  className="btn-shimmer group/cta w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_12px_34px_rgba(249,115,22,0.34)] hover:shadow-[0_16px_42px_rgba(249,115,22,0.48)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer"
+                  className="btn-shimmer group/cta inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-6 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_8px_24px_rgba(249,115,22,0.28)] sm:shadow-[0_12px_32px_rgba(249,115,22,0.34)] hover:shadow-[0_16px_42px_rgba(249,115,22,0.48)] hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer whitespace-nowrap"
                 >
                   <span>Contact Me</span>
-                  <ArrowRight className="w-4 h-4 group-hover/cta:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover/cta:translate-x-1 transition-transform" />
                 </button>
               </MagneticWrapper>
             </div>
@@ -108,24 +108,24 @@ export function ClosingCtaFooter({
                 <div className="text-[11px] font-mono uppercase tracking-wider text-[#9CA3AF]">
                   Connect With Me
                 </div>
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <a
                     href={portfolioData.personal.contact.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="group w-11 h-11 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:text-white hover:border-white/40 hover:bg-[#181717] transition-all"
+                    className="group w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:text-white hover:border-white/40 hover:bg-[#181717] active:scale-[0.96] transition-all"
                   >
-                    <GithubIcon size={17} />
+                    <GithubIcon size={16} />
                   </a>
                   <a
                     href={portfolioData.personal.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="group w-11 h-11 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:border-[#0A66C2]/70 hover:bg-[#0A66C2]/15 transition-all"
+                    className="group w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:border-[#0A66C2]/70 hover:bg-[#0A66C2]/15 active:scale-[0.96] transition-all"
                   >
-                    <LinkedinIcon size={17} />
+                    <LinkedinIcon size={16} />
                   </a>
                   <button
                     type="button"
@@ -134,15 +134,15 @@ export function ClosingCtaFooter({
                     }
                     aria-label="Copy email address"
                     title={`Copy ${portfolioData.personal.contact.email}`}
-                    className="group w-11 h-11 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:border-[#EA4335]/60 hover:bg-[#EA4335]/10 transition-all cursor-pointer"
+                    className="group w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:border-[#EA4335]/60 hover:bg-[#EA4335]/10 active:scale-[0.96] transition-all cursor-pointer"
                   >
-                    <GmailHoverIcon size={17} />
+                    <GmailHoverIcon size={16} />
                   </button>
                   <button
                     type="button"
                     onClick={onOpenResume}
                     aria-label="Preview Resume"
-                    className="w-11 h-11 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:text-[#F7F4ED] hover:border-[#F97316]/60 transition-all cursor-pointer"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#06070A]/85 border border-white/10 flex items-center justify-center text-[#D1D5DB] hover:text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.96] transition-all cursor-pointer"
                   >
                     <FileText className="w-4 h-4" />
                   </button>
@@ -171,7 +171,7 @@ export function ClosingCtaFooter({
               onClick={() =>
                 onCopy(portfolioData.personal.contact.phone, "Phone copied")
               }
-              className="inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-full bg-[#0C0F14]/80 border border-white/10 font-mono text-[11px] text-[#D1D5DB] hover:border-[#F59E0B]/50 hover:text-[#F59E0B] active:scale-[0.98] transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#0C0F14]/80 border border-white/10 font-mono text-[11px] text-[#D1D5DB] hover:border-[#F59E0B]/50 hover:text-[#F59E0B] active:scale-[0.97] transition-all cursor-pointer"
             >
               <Copy className="w-3 h-3" />
               <span>{portfolioData.personal.contact.phone}</span>
@@ -188,7 +188,7 @@ export function ClosingCtaFooter({
             <a
               href="#hero"
               aria-label="Back to top"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full glass-surface text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/60 transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full glass-surface text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.96] transition-all"
             >
               <ArrowUp className="w-4 h-4" />
             </a>

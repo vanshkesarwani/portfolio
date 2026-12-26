@@ -248,11 +248,11 @@ function TiltProjectCard({
         </div>
 
         {/* Touch-Safe Footer Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-white/[0.07]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.07]">
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[42px] sm:min-h-[44px] px-4 rounded-full text-xs font-semibold bg-[#F97316]/12 border border-[#F97316]/35 text-[#FBBF24] hover:bg-[#F97316]/22 hover:border-[#F97316]/60 active:scale-[0.98] transition-all cursor-pointer group/btn"
+            className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-3.5 sm:px-4 rounded-full text-[11.5px] sm:text-xs font-semibold bg-[#F97316]/12 border border-[#F97316]/35 text-[#FBBF24] hover:bg-[#F97316]/22 hover:border-[#F97316]/60 active:scale-[0.97] transition-all cursor-pointer group/btn"
           >
             <span>Details</span>
             <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
@@ -264,7 +264,7 @@ function TiltProjectCard({
                 type="button"
                 onClick={() => onOpenSimulator(project)}
                 title="Open live preview"
-                className="inline-flex items-center justify-center gap-1.5 min-h-[42px] sm:min-h-[44px] px-3.5 rounded-full text-xs font-medium bg-[#06070A]/85 border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.98] transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-3.5 rounded-full text-[11.5px] sm:text-xs font-medium bg-[#06070A]/85 border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.97] transition-all cursor-pointer"
               >
                 <Eye className="w-3.5 h-3.5 text-[#F97316]" />
                 <span>Live Preview</span>
@@ -277,9 +277,9 @@ function TiltProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.shortTitle} GitHub repository`}
-                className="group w-11 h-11 rounded-full bg-[#06070A]/85 border border-white/15 flex items-center justify-center text-[#9CA3AF] hover:text-white hover:border-white/40 hover:bg-[#181717] active:scale-[0.96] transition-all"
+                className="group w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#06070A]/85 border border-white/15 flex items-center justify-center text-[#9CA3AF] hover:text-white hover:border-white/40 hover:bg-[#181717] active:scale-[0.96] transition-all"
               >
-                <GithubIcon size={16} />
+                <GithubIcon size={15} />
               </a>
             )}
           </div>
@@ -354,7 +354,7 @@ export function ProjectsShowcaseBand({
           <button
             type="button"
             onClick={() => setShowAllModal(true)}
-            className="btn-shimmer group self-start md:self-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs font-semibold glass-surface border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.98] transition-all cursor-pointer"
+            className="btn-shimmer group self-start md:self-auto inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-4 sm:px-5 rounded-full text-xs font-semibold glass-surface border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.97] transition-all cursor-pointer whitespace-nowrap"
           >
             <Layers className="w-3.5 h-3.5 text-[#F97316]" />
             <span>All Projects</span>
@@ -459,13 +459,13 @@ export function ProjectsShowcaseBand({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-3 border-t border-white/10">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-3 border-t border-white/10">
                 {selectedProject.liveUrl && (
                   <a
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-shimmer inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 active:scale-[0.98] transition"
+                    className="btn-shimmer inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-4 sm:px-5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 active:scale-[0.97] transition"
                   >
                     <span>Live Site</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -481,7 +481,7 @@ export function ProjectsShowcaseBand({
                         setSelectedProject(null);
                         onOpenSimulator(target);
                       }}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.98] transition cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-4 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.97] transition cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5 text-[#F97316]" />
                       <span>Preview</span>
@@ -493,7 +493,7 @@ export function ProjectsShowcaseBand({
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#F7F4ED] hover:border-white/40 active:scale-[0.98] transition"
+                    className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-4 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#F7F4ED] hover:border-white/40 active:scale-[0.97] transition"
                   >
                     <GithubIcon size={14} />
                     <span>GitHub</span>

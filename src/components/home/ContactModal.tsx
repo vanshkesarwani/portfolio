@@ -122,19 +122,19 @@ export function ContactModal({ isOpen, onClose, onCopy }: ContactModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close contact dialog"
-                className="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/60 transition-colors cursor-pointer shrink-0"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 flex items-center justify-center text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.96] transition-all cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="relative z-10 flex flex-wrap gap-2.5 text-xs text-[#9CA3AF]">
+            <div className="relative z-10 flex flex-wrap gap-2 text-xs text-[#9CA3AF]">
               <button
                 type="button"
                 onClick={() =>
                   onCopy(portfolioData.personal.contact.email, "Email copied")
                 }
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#06070A]/80 border border-white/10 hover:border-[#F97316]/50 hover:text-[#F7F4ED] transition-colors cursor-pointer max-w-full"
+                className="inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 rounded-full bg-[#06070A]/80 border border-white/10 hover:border-[#F97316]/50 hover:text-[#F7F4ED] active:scale-[0.97] transition-all cursor-pointer max-w-full"
               >
                 <Mail className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
                 <span className="truncate">{portfolioData.personal.contact.email}</span>
@@ -145,7 +145,7 @@ export function ContactModal({ isOpen, onClose, onCopy }: ContactModalProps) {
                 onClick={() =>
                   onCopy(portfolioData.personal.contact.phone, "Phone copied")
                 }
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#06070A]/80 border border-white/10 hover:border-[#F59E0B]/50 hover:text-[#F7F4ED] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 rounded-full bg-[#06070A]/80 border border-white/10 hover:border-[#F59E0B]/50 hover:text-[#F7F4ED] active:scale-[0.97] transition-all cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
                 <span>{portfolioData.personal.contact.phone}</span>
@@ -259,7 +259,7 @@ export function ContactModal({ isOpen, onClose, onCopy }: ContactModalProps) {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="btn-shimmer w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_10px_28px_rgba(249,115,22,0.3)] hover:brightness-105 active:scale-[0.98] disabled:opacity-60 transition-all cursor-pointer"
+                  className="btn-shimmer w-full h-10 sm:h-11 inline-flex items-center justify-center gap-2 px-6 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_10px_28px_rgba(249,115,22,0.3)] hover:brightness-105 active:scale-[0.98] disabled:opacity-60 transition-all cursor-pointer"
                 >
                   <span>
                     {status === "submitting" ? "Sending..." : "Send"}

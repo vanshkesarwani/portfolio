@@ -174,7 +174,7 @@ export function HomeHeader({
                 aria-expanded={resumeMenuOpen}
                 aria-haspopup="menu"
                 aria-label="Download or preview resume"
-                className="btn-shimmer group inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] sm:min-h-[44px] px-3.5 sm:px-4 rounded-full text-xs font-semibold text-[#F7F4ED] glass-surface border border-white/15 hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
+                className="btn-shimmer group inline-flex items-center justify-center gap-1.5 sm:gap-2 h-9 sm:h-10 px-3 sm:px-4 rounded-full text-[11.5px] sm:text-xs font-semibold text-[#F7F4ED] glass-surface border border-white/15 hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.97] transition-all whitespace-nowrap cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
                 <span>Resume</span>
@@ -247,7 +247,7 @@ export function HomeHeader({
                               href={item.file}
                               download={item.downloadName}
                               onClick={() => setResumeMenuOpen(false)}
-                              className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 hover:brightness-105 active:scale-[0.98] transition"
+                              className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-3.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 hover:brightness-105 active:scale-[0.97] transition"
                             >
                               <Download className="w-3.5 h-3.5" />
                               <span>Download</span>
@@ -259,7 +259,7 @@ export function HomeHeader({
                                 setResumeMenuOpen(false);
                                 onPreviewResume(item.id);
                               }}
-                              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 rounded-xl text-xs font-medium bg-[#0C0F14] border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.98] transition cursor-pointer"
+                              className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-3.5 rounded-full text-xs font-medium bg-[#0C0F14] border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:text-[#FBBF24] active:scale-[0.97] transition cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5 text-[#F97316]" />
                               <span>View</span>
@@ -281,7 +281,7 @@ export function HomeHeader({
               }}
               aria-label="Open navigation drawer"
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full glass-surface text-[#F7F4ED] hover:border-[#F97316]/55 transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full glass-surface border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/55 active:scale-[0.96] transition-all cursor-pointer"
             >
               <Menu className="w-4 h-4" />
             </button>
@@ -324,7 +324,7 @@ export function HomeHeader({
                     type="button"
                     onClick={() => setMobileOpen(false)}
                     aria-label="Close navigation drawer"
-                    className="w-11 h-11 rounded-full border border-white/15 bg-[#0C0F14] flex items-center justify-center text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/60 transition-colors cursor-pointer"
+                    className="w-9 h-9 rounded-full border border-white/15 bg-[#0C0F14] flex items-center justify-center text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.96] transition-all cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -348,7 +348,7 @@ export function HomeHeader({
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.04 + idx * 0.03 }}
                         onClick={() => setMobileOpen(false)}
-                        className={`min-h-[48px] px-4 py-2.5 rounded-2xl flex items-center justify-between border transition-all ${
+                        className={`min-h-[42px] px-3.5 py-2 rounded-xl flex items-center justify-between border transition-all ${
                           isActive
                             ? "bg-gradient-to-r from-[#F97316]/18 to-[#F59E0B]/10 border-[#F97316]/50 text-[#F7F4ED]"
                             : "bg-[#0C0F14]/70 border-white/[0.07] text-[#D1D5DB] hover:border-white/20"
@@ -424,30 +424,30 @@ export function HomeHeader({
                     setMobileOpen(false);
                     onOpenContact();
                   }}
-                  className="btn-shimmer w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 active:scale-[0.98] transition cursor-pointer"
+                  className="btn-shimmer w-full h-10 inline-flex items-center justify-center gap-2 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 active:scale-[0.97] transition cursor-pointer"
                 >
                   <span>Contact Me</span>
                   <Send className="w-3.5 h-3.5" />
                 </button>
 
-                <div className="flex items-center justify-center gap-3">
+                <div className="flex items-center justify-center gap-2.5">
                   <a
                     href={portfolioData.personal.contact.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="group w-11 h-11 rounded-xl bg-[#0C0F14] border border-white/10 flex items-center justify-center text-[#9CA3AF] hover:text-white hover:border-white/40 hover:bg-[#181717]"
+                    className="group w-9 h-9 rounded-xl bg-[#0C0F14] border border-white/10 flex items-center justify-center text-[#9CA3AF] hover:text-white hover:border-white/40 hover:bg-[#181717] active:scale-[0.96] transition"
                   >
-                    <GithubIcon size={17} />
+                    <GithubIcon size={16} />
                   </a>
                   <a
                     href={portfolioData.personal.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="group w-11 h-11 rounded-xl bg-[#0C0F14] border border-white/10 flex items-center justify-center text-[#9CA3AF] hover:border-[#0A66C2]/70 hover:bg-[#0A66C2]/15"
+                    className="group w-9 h-9 rounded-xl bg-[#0C0F14] border border-white/10 flex items-center justify-center text-[#9CA3AF] hover:border-[#0A66C2]/70 hover:bg-[#0A66C2]/15 active:scale-[0.96] transition"
                   >
-                    <LinkedinIcon size={17} />
+                    <LinkedinIcon size={16} />
                   </a>
                   <button
                     type="button"
@@ -455,9 +455,9 @@ export function HomeHeader({
                       onCopy(portfolioData.personal.contact.email, "Email copied");
                     }}
                     aria-label="Copy Email"
-                    className="group w-11 h-11 rounded-xl bg-[#0C0F14] border border-white/10 flex items-center justify-center text-[#9CA3AF] hover:border-[#EA4335]/60 hover:bg-[#EA4335]/10 cursor-pointer"
+                    className="group w-9 h-9 rounded-xl bg-[#0C0F14] border border-white/10 flex items-center justify-center text-[#9CA3AF] hover:border-[#EA4335]/60 hover:bg-[#EA4335]/10 active:scale-[0.96] transition cursor-pointer"
                   >
-                    <GmailHoverIcon size={17} />
+                    <GmailHoverIcon size={16} />
                   </button>
                 </div>
               </div>

@@ -79,7 +79,7 @@ export function ResumeModal({
                 <a
                   href={activeResume.file}
                   download={activeResume.downloadName}
-                  className="hidden sm:inline-flex btn-shimmer items-center gap-1.5 min-h-[44px] px-4 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 hover:brightness-105 active:scale-[0.98] transition"
+                  className="hidden sm:inline-flex btn-shimmer items-center gap-1.5 h-9 sm:h-10 px-4 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 hover:brightness-105 active:scale-[0.97] transition"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download</span>
@@ -89,7 +89,7 @@ export function ResumeModal({
                   href={activeResume.file}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-4 py-1.5 rounded-full text-xs font-medium border border-white/15 bg-[#0C0F14] text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.98] transition"
+                  className="hidden sm:inline-flex items-center gap-1.5 h-9 sm:h-10 px-4 rounded-full text-xs font-medium border border-white/15 bg-[#0C0F14] text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.97] transition"
                 >
                   <ExternalLink className="w-3.5 h-3.5 text-[#F97316]" />
                   <span>Open</span>
@@ -99,7 +99,7 @@ export function ResumeModal({
                   type="button"
                   onClick={onClose}
                   aria-label="Close resume modal"
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/15 text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/60 transition cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.96] transition cursor-pointer shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -125,7 +125,7 @@ export function ResumeModal({
                       setMobileShowInline(false);
                       onSelectResumeId(track.id);
                     }}
-                    className={`relative inline-flex items-center gap-2 min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`relative inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       isActive
                         ? "text-[#06070A] font-semibold"
                         : "text-[#D1D5DB] bg-[#0C0F14] border border-white/10 hover:border-[#F97316]/50"
@@ -199,39 +199,37 @@ export function ResumeModal({
                     <span className="text-[#34D399]">Ready</span>
                   </div>
 
-                  <div className="flex flex-col gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     <a
                       href={activeResume.file}
                       download={activeResume.downloadName}
-                      className="btn-shimmer w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_10px_28px_rgba(249,115,22,0.28)] active:scale-[0.98] transition"
+                      className="btn-shimmer flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_8px_22px_rgba(249,115,22,0.28)] active:scale-[0.97] transition whitespace-nowrap"
                     >
-                      <Download className="w-4 h-4" />
+                      <Download className="w-3.5 h-3.5" />
                       <span>Download PDF</span>
                     </a>
 
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <a
-                        href={activeResume.file}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.98] transition"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5 text-[#F97316]" />
-                        <span>Open</span>
-                      </a>
+                    <a
+                      href={activeResume.file}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.97] transition"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5 text-[#F97316]" />
+                      <span>Open</span>
+                    </a>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setFrameLoaded(true);
-                          setMobileShowInline(true);
-                        }}
-                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#D1D5DB] hover:border-[#F97316]/60 active:scale-[0.98] cursor-pointer transition"
-                      >
-                        <Eye className="w-3.5 h-3.5 text-[#F59E0B]" />
-                        <span>Preview</span>
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFrameLoaded(true);
+                        setMobileShowInline(true);
+                      }}
+                      className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-full text-xs font-medium border border-white/15 bg-[#06070A] text-[#D1D5DB] hover:border-[#F97316]/60 active:scale-[0.97] cursor-pointer transition"
+                    >
+                      <Eye className="w-3.5 h-3.5 text-[#F59E0B]" />
+                      <span>Preview</span>
+                    </button>
                   </div>
                 </div>
               )}

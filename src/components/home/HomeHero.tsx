@@ -188,23 +188,23 @@ export function HomeHero({
               initial={staticMode ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.34 }}
-              className="grid grid-cols-2 min-[460px]:flex min-[460px]:flex-wrap items-center gap-2.5 sm:gap-3 pt-1"
+              className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1"
             >
-              <MagneticWrapper className="w-full min-[460px]:w-auto">
+              <MagneticWrapper>
                 <a
                   href="#projects"
-                  className="btn-shimmer group w-full min-[460px]:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[48px] px-4 sm:px-6 py-3 rounded-full text-[13px] sm:text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_12px_34px_rgba(249,115,22,0.34)] hover:shadow-[0_16px_40px_rgba(249,115,22,0.48)] hover:brightness-105 active:scale-[0.98] transition-all whitespace-nowrap"
+                  className="btn-shimmer group inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-4 sm:px-6 rounded-full text-xs sm:text-[13px] font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_8px_24px_rgba(249,115,22,0.28)] sm:shadow-[0_12px_32px_rgba(249,115,22,0.34)] hover:shadow-[0_16px_40px_rgba(249,115,22,0.48)] hover:brightness-105 active:scale-[0.97] transition-all whitespace-nowrap"
                 >
                   <span>Projects</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform shrink-0" />
                 </a>
               </MagneticWrapper>
 
-              <MagneticWrapper className="w-full min-[460px]:w-auto">
+              <MagneticWrapper>
                 <button
                   type="button"
                   onClick={onOpenContact}
-                  className="group w-full min-[460px]:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[48px] px-4 sm:px-6 py-3 rounded-full text-[13px] sm:text-sm font-semibold glass-surface border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:bg-[#12161E]/90 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
+                  className="group inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-4 sm:px-6 rounded-full text-xs sm:text-[13px] font-semibold glass-surface border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 hover:bg-[#12161E]/90 active:scale-[0.97] transition-all cursor-pointer whitespace-nowrap"
                 >
                   <span>Contact Me</span>
                   <Send className="w-3.5 h-3.5 text-[#F97316] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
@@ -217,7 +217,7 @@ export function HomeHero({
               initial={staticMode ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.42 }}
-              className="flex flex-wrap items-center gap-2.5 pt-1"
+              className="flex flex-wrap items-center gap-2 pt-0.5"
             >
               <a
                 href={portfolioData.personal.contact.github}
@@ -225,9 +225,9 @@ export function HomeHero({
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
                 title="GitHub"
-                className="group w-11 h-11 rounded-xl glass-surface flex items-center justify-center text-[#9CA3AF] hover:text-white hover:border-white/40 hover:bg-[#181717] transition-all"
+                className="group w-9 h-9 sm:w-10 sm:h-10 rounded-xl glass-surface flex items-center justify-center text-[#9CA3AF] hover:text-white hover:border-white/40 hover:bg-[#181717] active:scale-[0.96] transition-all"
               >
-                <GithubIcon size={17} />
+                <GithubIcon size={16} />
               </a>
 
               <a
@@ -236,9 +236,9 @@ export function HomeHero({
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
                 title="LinkedIn"
-                className="group w-11 h-11 rounded-xl glass-surface flex items-center justify-center text-[#9CA3AF] hover:border-[#0A66C2]/70 hover:bg-[#0A66C2]/15 transition-all"
+                className="group w-9 h-9 sm:w-10 sm:h-10 rounded-xl glass-surface flex items-center justify-center text-[#9CA3AF] hover:border-[#0A66C2]/70 hover:bg-[#0A66C2]/15 active:scale-[0.96] transition-all"
               >
-                <LinkedinIcon size={17} />
+                <LinkedinIcon size={16} />
               </a>
 
               <button
@@ -248,10 +248,10 @@ export function HomeHero({
                 }
                 aria-label="Copy email address"
                 title={`Copy ${portfolioData.personal.contact.email}`}
-                className="group inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl glass-surface text-xs font-mono text-[#D1D5DB] hover:text-[#F7F4ED] hover:border-[#EA4335]/60 hover:bg-[#EA4335]/10 active:scale-[0.98] transition-all cursor-pointer"
+                className="group inline-flex items-center gap-1.5 h-9 sm:h-10 px-3 sm:px-3.5 rounded-xl glass-surface text-[11.5px] sm:text-xs font-mono text-[#D1D5DB] hover:text-[#F7F4ED] hover:border-[#EA4335]/60 hover:bg-[#EA4335]/10 active:scale-[0.97] transition-all cursor-pointer"
               >
-                <GmailHoverIcon size={16} className="text-[#F97316] shrink-0" />
-                <span className="hidden min-[390px]:inline">Email</span>
+                <GmailHoverIcon size={15} className="text-[#F97316] shrink-0" />
+                <span>Email</span>
                 <Copy className="w-3 h-3 text-[#9CA3AF]" />
               </button>
 
@@ -260,7 +260,7 @@ export function HomeHero({
                 onClick={onOpenResume}
                 aria-label="View resume"
                 title="View Resume"
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl glass-surface text-xs font-mono text-[#D1D5DB] hover:text-[#FBBF24] hover:border-[#F97316]/55 active:scale-[0.98] transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-3 sm:px-3.5 rounded-xl glass-surface text-[11.5px] sm:text-xs font-mono text-[#D1D5DB] hover:text-[#FBBF24] hover:border-[#F97316]/55 active:scale-[0.97] transition-all cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5 text-[#F97316]" />
                 <span>CV</span>

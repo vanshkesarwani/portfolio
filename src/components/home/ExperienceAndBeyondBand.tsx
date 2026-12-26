@@ -261,12 +261,12 @@ export function ExperienceAndBeyondBand({
                           </span>
                         ))}
                       </div>
-                      <div className="pt-2">
+                      <div className="pt-1.5">
                         <a
                           href="https://drive.google.com/file/d/12jk7po1nFPBnFoHImH_tD0FrarevTA8e/view"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-semibold bg-[#F97316]/12 border border-[#F97316]/35 text-[#FBBF24] hover:bg-[#F97316]/22 hover:border-[#F97316]/60 active:scale-[0.98] transition-all"
+                          className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-semibold bg-[#F97316]/12 border border-[#F97316]/35 text-[#FBBF24] hover:bg-[#F97316]/22 hover:border-[#F97316]/60 active:scale-[0.97] transition-all"
                         >
                           <span>Certificate</span>
                           <ExternalLink className="w-3.5 h-3.5" />

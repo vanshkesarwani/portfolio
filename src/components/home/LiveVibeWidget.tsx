@@ -51,7 +51,7 @@ export function LiveVibeWidget() {
         type="button"
         onClick={() => setVibeIndex((i) => (i + 1) % states.length)}
         aria-label="Cycle current building or learning status"
-        className="group min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0C0F14] border border-white/10 hover:border-[#F97316]/55 flex items-center justify-between sm:justify-start gap-2.5 text-left transition-colors cursor-pointer"
+        className="group min-h-[38px] sm:min-h-[40px] px-3 py-1.5 rounded-xl bg-[#0C0F14] border border-white/10 hover:border-[#F97316]/55 active:scale-[0.98] flex items-center justify-between sm:justify-start gap-2.5 text-left transition-all cursor-pointer"
       >
         <div className="min-w-0">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#F97316] mr-1.5">

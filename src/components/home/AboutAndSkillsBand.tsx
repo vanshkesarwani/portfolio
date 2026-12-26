@@ -388,13 +388,13 @@ export function AboutAndSkillsBand({
               <button
                 type="button"
                 onClick={onKnowMore}
-                className="btn-shimmer group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_10px_28px_rgba(249,115,22,0.28)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer"
+                className="btn-shimmer group inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-5 sm:px-6 rounded-full text-xs sm:text-[13px] font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 shadow-[0_8px_22px_rgba(249,115,22,0.26)] hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer whitespace-nowrap"
               >
                 <span>View Resume</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 
-              <span className="text-xs text-[#9CA3AF]">
+              <span className="text-[11px] sm:text-xs text-[#9CA3AF]">
                 3 Role Resumes · PDF Preview
               </span>
             </div>

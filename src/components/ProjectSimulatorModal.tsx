@@ -141,7 +141,7 @@ export function ProjectSimulatorModal({
                   type="button"
                   onClick={() => setFrameKey((k) => k + 1)}
                   aria-label="Reload preview"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-full text-xs font-mono border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 w-9 sm:w-auto sm:px-3 rounded-full text-xs font-mono border border-white/15 text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.96] transition-all cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Reload</span>
@@ -151,7 +151,7 @@ export function ProjectSimulatorModal({
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-shimmer inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 active:scale-[0.98] transition"
+                  className="btn-shimmer inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-3.5 sm:px-4 rounded-full text-xs font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] ring-1 ring-inset ring-white/25 active:scale-[0.97] transition"
                 >
                   <span>Open</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -161,7 +161,7 @@ export function ProjectSimulatorModal({
                   type="button"
                   onClick={onClose}
                   aria-label="Close live preview"
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/15 text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/60 transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 text-[#9CA3AF] hover:text-[#F7F4ED] hover:border-[#F97316]/60 active:scale-[0.96] transition-all cursor-pointer shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
