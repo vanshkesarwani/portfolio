@@ -218,76 +218,116 @@ export function AboutAndSkillsBand({
 
         {/* ROW 1: Tall 3D Portrait Showcase + Editorial Bio Bento */}
         <div className="grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch perspective-1200">
-          {/* Left Column: Monochrome Portrait Stage Card */}
+          {/* Left Column: 3D Monochrome Portrait Stage Card */}
           <TiltBentoCard
             interactive={interactive}
             staticMode={staticMode}
-            className="lg:col-span-5 min-h-[360px] sm:min-h-[450px] flex flex-col items-center justify-center p-6 sm:p-8"
+            className="lg:col-span-5 min-h-[380px] sm:min-h-[460px] flex flex-col items-center justify-center p-6 sm:p-8"
           >
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 m-auto w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.24),transparent_70%)] blur-2xl pointer-events-none"
-            />
-
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 360 360"
-              className="absolute inset-0 w-full h-full pointer-events-none opacity-75"
-            >
-              <motion.path
-                d="M 10 250 Q 175 180 350 215"
-                fill="none"
-                stroke="#F97316"
-                strokeWidth="1.6"
-                initial={staticMode ? false : { pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              />
-              <motion.path
-                d="M 18 295 Q 185 235 342 260"
-                fill="none"
-                stroke="rgba(251,146,60,0.42)"
-                strokeWidth="1.2"
-                initial={staticMode ? false : { pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.2, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              />
-            </svg>
-
+            {/* Volumetric Breathing Glow */}
             <motion.div
-              whileHover={interactive ? { scale: 1.03, y: -4 } : undefined}
-              transition={{ duration: 0.35 }}
-              style={interactive ? { transform: "translateZ(24px)" } : undefined}
-              className="relative mx-auto w-[230px] min-[390px]:w-[270px] sm:w-[310px] aspect-square z-10"
-            >
-              <Image
-                src="/images/vansh-about-hd.png"
-                alt="Vansh Kumar Kesarwani monochrome portrait"
-                fill
-                unoptimized
-                sizes="(max-width: 390px) 230px, (max-width: 1024px) 310px, 340px"
-                className="object-contain object-center drop-shadow-[0_20px_40px_rgba(0,0,0,0.85)]"
-              />
-            </motion.div>
-
-            <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0C0F14] via-[#0C0F14]/60 to-transparent z-10 pointer-events-none"
+              animate={
+                staticMode
+                  ? undefined
+                  : { scale: [1, 1.08, 1], opacity: [0.75, 1, 0.75] }
+              }
+              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-0 m-auto w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.26),rgba(245,158,11,0.08)_50%,transparent_72%)] blur-2xl pointer-events-none"
             />
 
+            {/* Background 3D Tilted Orbital Halo Rings */}
             <div
-              style={interactive ? { transform: "translateZ(40px)" } : undefined}
-              className="absolute right-5 sm:right-6 bottom-6 sm:bottom-7 z-20 -rotate-6 text-right pointer-events-none"
+              aria-hidden="true"
+              style={interactive ? { transform: "translateZ(-18px)" } : undefined}
+              className="absolute inset-0 flex items-center justify-center pointer-events-none preserve-3d"
             >
-              <div className="font-[family-name:var(--font-script)] text-2xl sm:text-3xl leading-none text-[#F7F4ED] drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
-                Dream Big
+              <div
+                className="w-[250px] h-[250px] min-[390px]:w-[290px] min-[390px]:h-[290px] sm:w-[340px] sm:h-[340px] preserve-3d"
+                style={{ transform: "rotateX(68deg) rotateY(-16deg)" }}
+              >
+                <motion.div
+                  animate={staticMode ? undefined : { rotateZ: 360 }}
+                  transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+                  className="relative w-full h-full rounded-full border border-[#F97316]/55 shadow-[0_0_28px_rgba(249,115,22,0.28)]"
+                >
+                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#FDE68A] shadow-[0_0_14px_3px_rgba(249,115,22,0.9)]" />
+                </motion.div>
               </div>
-              <div className="font-[family-name:var(--font-script)] text-2xl sm:text-3xl leading-none text-[#F59E0B] mt-0.5 drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
-                Code Bigger
+
+              <div
+                className="absolute w-[220px] h-[220px] min-[390px]:w-[255px] min-[390px]:h-[255px] sm:w-[300px] sm:h-[300px] preserve-3d"
+                style={{ transform: "rotateX(70deg) rotateY(18deg)" }}
+              >
+                <motion.div
+                  animate={staticMode ? undefined : { rotateZ: -360 }}
+                  transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
+                  className="w-full h-full rounded-full border border-white/20"
+                />
               </div>
             </div>
+
+            {/* 3D Depth Stack: Centered Portrait + Motto Directly Below */}
+            <motion.div
+              initial={
+                staticMode
+                  ? false
+                  : { opacity: 0, y: 24, rotateX: 14, rotateY: -10, scale: 0.94 }
+              }
+              whileInView={{ opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ type: "spring", stiffness: 130, damping: 20 }}
+              className="relative z-10 flex flex-col items-center justify-center gap-3 sm:gap-4 preserve-3d"
+            >
+              {/* Centered Portrait Layer */}
+              <motion.div
+                whileHover={interactive ? { scale: 1.045, y: -6 } : undefined}
+                transition={{ type: "spring", stiffness: 240, damping: 20 }}
+                style={interactive ? { transform: "translateZ(42px)" } : undefined}
+                className="relative mx-auto w-[210px] min-[390px]:w-[245px] sm:w-[280px] aspect-square"
+              >
+                <Image
+                  src="/images/vansh-about-hd.png"
+                  alt="Vansh Kumar Kesarwani monochrome portrait"
+                  fill
+                  unoptimized
+                  sizes="(max-width: 390px) 210px, (max-width: 1024px) 280px, 300px"
+                  className="object-contain object-center drop-shadow-[0_24px_45px_rgba(0,0,0,0.88)]"
+                />
+              </motion.div>
+
+              {/* Handwritten Motto Directly Under Portrait */}
+              <motion.div
+                initial={staticMode ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                style={interactive ? { transform: "translateZ(64px)" } : undefined}
+                className="text-center pointer-events-none select-none pt-1"
+              >
+                <div className="font-[family-name:var(--font-script)] text-2xl sm:text-[32px] leading-tight text-[#F7F4ED] drop-shadow-[0_4px_14px_rgba(0,0,0,0.9)]">
+                  Dream Big{" "}
+                  <span className="text-[#F59E0B]">Code Bigger</span>
+                </div>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 180 12"
+                  className="w-36 sm:w-44 h-2.5 mx-auto mt-0.5 text-[#F97316]"
+                >
+                  <motion.path
+                    d="M6 8 Q 90 1 174 7"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    initial={staticMode ? false : { pathLength: 0 }}
+                    whileInView={{ pathLength: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.9, delay: 0.25, ease: "easeOut" }}
+                  />
+                </svg>
+              </motion.div>
+            </motion.div>
           </TiltBentoCard>
 
           {/* Right Column: Spacious Editorial Bio + Core Pillars + Live Vibe */}
