@@ -199,7 +199,7 @@ export function HomeHeader({ onPreviewResume }: HomeHeaderProps) {
                             </span>
                           </div>
                           <p className="text-[11px] text-[#9CA3AF] mt-1 truncate">
-                            {item.nameLabel} · {item.subtitle}
+                            {item.subtitle}
                           </p>
                         </div>
                       </div>
