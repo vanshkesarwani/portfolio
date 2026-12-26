@@ -26,7 +26,7 @@ export function HeroVisualOrbit({
   const staticMode = Boolean(prefersReduced) || calmMode;
 
   return (
-    <div className="relative h-[360px] min-[390px]:h-[420px] sm:h-[510px] lg:h-[580px] flex items-end justify-center select-none perspective-1200 overflow-x-clip">
+    <div className="relative h-[325px] min-[390px]:h-[385px] sm:h-[500px] lg:h-[580px] flex items-end justify-center select-none perspective-1200 overflow-x-clip">
       {/* Large Outlined VK Watermark Behind Portrait (Deepest Layer) */}
       <motion.div
         aria-hidden="true"
@@ -264,6 +264,12 @@ export function HeroVisualOrbit({
           </svg>
         </motion.div>
       </motion.div>
+
+      {/* Mobile Compact Motto Badge */}
+      <div className="flex sm:hidden items-center gap-2 absolute bottom-2 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1 rounded-full glass-surface text-[11px] font-mono tracking-wide text-[#F7F4ED]/85 whitespace-nowrap">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
+        <span>Build · Innovate · Grow</span>
+      </div>
 
       {/* Bottom Right Scroll Down Indicator */}
       <motion.a

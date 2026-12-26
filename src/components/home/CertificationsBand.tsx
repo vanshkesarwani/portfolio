@@ -130,7 +130,7 @@ export function CertificationsBand({ calmMode }: CertificationsBandProps) {
           <div
             role="tablist"
             aria-label="Certifications selector"
-            className="lg:col-span-5 flex flex-col gap-3"
+            className="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3"
           >
             {portfolioData.certifications.map((cert, idx) => {
               const isActive = cert.id === activeCert.id;
@@ -145,7 +145,7 @@ export function CertificationsBand({ calmMode }: CertificationsBandProps) {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.45, delay: idx * 0.05 }}
                   onClick={() => setActiveId(cert.id)}
-                  className={`relative w-full min-h-[72px] p-4 sm:p-5 rounded-2xl text-left border transition-colors cursor-pointer ${
+                  className={`relative w-full min-h-[68px] sm:min-h-[72px] p-3 sm:p-5 rounded-2xl text-left border transition-colors cursor-pointer ${
                     isActive
                       ? "border-[#F97316]/55 text-[#F7F4ED]"
                       : "bg-[#0C0F14]/65 border-white/[0.08] text-[#9CA3AF] hover:border-white/20 hover:text-[#F7F4ED]"
@@ -159,27 +159,28 @@ export function CertificationsBand({ calmMode }: CertificationsBandProps) {
                     />
                   )}
 
-                  <div className="relative z-10 flex items-center justify-between gap-3">
-                    <div className="flex items-start gap-3.5 min-w-0">
+                  <div className="relative z-10 flex items-start sm:items-center justify-between gap-2 sm:gap-3">
+                    <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3.5 min-w-0">
                       <span
-                        className={`font-mono text-xs pt-0.5 shrink-0 ${
+                        className={`font-mono text-[11px] sm:text-xs sm:pt-0.5 shrink-0 ${
                           isActive ? "text-[#F97316] font-bold" : "text-[#6B7280]"
                         }`}
                       >
                         {cert.index}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-sm sm:text-base font-semibold truncate">
+                        <div className="text-xs sm:text-base font-semibold leading-snug line-clamp-2 sm:truncate">
                           {cert.title}
                         </div>
-                        <div className="text-xs font-mono text-[#9CA3AF] mt-0.5 truncate">
-                          {cert.issuer} · {cert.category}
+                        <div className="text-[10.5px] sm:text-xs font-mono text-[#9CA3AF] mt-0.5 truncate">
+                          {cert.issuer}
+                          <span className="hidden sm:inline"> · {cert.category}</span>
                         </div>
                       </div>
                     </div>
 
                     <BadgeCheck
-                      className={`w-5 h-5 shrink-0 transition-colors ${
+                      className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-colors ${
                         isActive ? "text-[#F97316]" : "text-white/20"
                       }`}
                     />

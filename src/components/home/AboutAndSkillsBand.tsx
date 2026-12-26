@@ -359,23 +359,25 @@ export function AboutAndSkillsBand({
             </div>
 
             {/* 3 Clean Focus Pillars */}
-            <div className="grid sm:grid-cols-3 gap-3 sm:gap-3.5 relative z-10">
+            <div className="grid sm:grid-cols-3 gap-2.5 sm:gap-3.5 relative z-10">
               {FOCUS_PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
                   <div
                     key={pillar.title}
-                    className="rounded-2xl bg-[#06070A]/75 border border-white/[0.07] p-4 space-y-2 hover:border-[#F97316]/40 transition-colors"
+                    className="rounded-2xl bg-[#06070A]/75 border border-white/[0.07] p-3.5 sm:p-4 flex sm:flex-col items-start gap-3 sm:gap-2 hover:border-[#F97316]/40 transition-colors"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#F97316]/10 border border-[#F97316]/25 flex items-center justify-center text-[#F97316]">
+                    <div className="w-8 h-8 rounded-lg bg-[#F97316]/10 border border-[#F97316]/25 flex items-center justify-center text-[#F97316] shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <div className="text-xs font-semibold text-[#F7F4ED]">
-                      {pillar.title}
+                    <div className="space-y-1">
+                      <div className="text-xs font-semibold text-[#F7F4ED]">
+                        {pillar.title}
+                      </div>
+                      <p className="text-[11.5px] text-[#9CA3AF] leading-relaxed">
+                        {pillar.desc}
+                      </p>
                     </div>
-                    <p className="text-[11.5px] text-[#9CA3AF] leading-relaxed">
-                      {pillar.desc}
-                    </p>
                   </div>
                 );
               })}
@@ -445,7 +447,7 @@ export function AboutAndSkillsBand({
             </motion.div>
 
             {/* Right 3x3 Interactive 3D Skill Cards */}
-            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 perspective-800">
+            <div className="lg:col-span-8 grid grid-cols-3 gap-2.5 sm:gap-4 perspective-800">
               {portfolioData.homeSkills.map((skill, idx) => (
                 <motion.div
                   key={skill.id}
@@ -467,12 +469,12 @@ export function AboutAndSkillsBand({
                         }
                       : undefined
                   }
-                  className="group relative rounded-2xl bg-[#06070A]/80 border border-white/[0.08] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 hover:border-[#F97316]/55 hover:bg-[#0C0F14] hover:shadow-[0_14px_32px_rgba(249,115,22,0.12)] transition-all"
+                  className="group relative rounded-2xl bg-[#06070A]/80 border border-white/[0.08] p-3 sm:p-5 flex flex-col items-center justify-center text-center gap-2 sm:gap-3 hover:border-[#F97316]/55 hover:bg-[#0C0F14] hover:shadow-[0_14px_32px_rgba(249,115,22,0.12)] transition-all"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-[#0C0F14] border border-white/10 flex items-center justify-center shadow-inner group-hover:scale-110 group-hover:border-[#F97316]/50 transition-all duration-300">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#0C0F14] border border-white/10 flex items-center justify-center shadow-inner group-hover:scale-110 group-hover:border-[#F97316]/50 transition-all duration-300">
                     <SkillIconGlyph id={skill.id} />
                   </div>
-                  <span className="text-xs sm:text-[13px] font-medium text-[#D1D5DB] group-hover:text-[#F7F4ED] transition-colors">
+                  <span className="text-[11px] sm:text-[13px] leading-tight font-medium text-[#D1D5DB] group-hover:text-[#F7F4ED] transition-colors">
                     {skill.label}
                   </span>
                 </motion.div>

@@ -190,21 +190,21 @@ export function HomeHero({
               transition={{ duration: 0.55, delay: 0.34 }}
               className="flex flex-wrap items-center gap-3 pt-1"
             >
-              <MagneticWrapper>
+              <MagneticWrapper className="w-full min-[420px]:w-auto">
                 <a
                   href="#projects"
-                  className="btn-shimmer group inline-flex items-center justify-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] shadow-[0_12px_34px_rgba(249,115,22,0.34)] hover:shadow-[0_16px_40px_rgba(249,115,22,0.48)] hover:brightness-105 transition-all"
+                  className="btn-shimmer group w-full min-[420px]:w-auto inline-flex items-center justify-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] shadow-[0_12px_34px_rgba(249,115,22,0.34)] hover:shadow-[0_16px_40px_rgba(249,115,22,0.48)] hover:brightness-105 transition-all"
                 >
                   <span>Explore My Work</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
               </MagneticWrapper>
 
-              <MagneticWrapper>
+              <MagneticWrapper className="w-full min-[420px]:w-auto">
                 <button
                   type="button"
                   onClick={onOpenContact}
-                  className="group inline-flex items-center justify-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full text-sm font-medium glass-surface text-[#F7F4ED] hover:border-[#F97316]/60 hover:bg-[#12161E]/80 transition-all cursor-pointer"
+                  className="group w-full min-[420px]:w-auto inline-flex items-center justify-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full text-sm font-medium glass-surface text-[#F7F4ED] hover:border-[#F97316]/60 hover:bg-[#12161E]/80 transition-all cursor-pointer"
                 >
                   <span>Let&apos;s Connect</span>
                   <Send className="w-3.5 h-3.5 text-[#9CA3AF] group-hover:text-[#F97316] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />

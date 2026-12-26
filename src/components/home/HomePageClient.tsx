@@ -68,7 +68,11 @@ export function HomePageClient() {
   return (
     <MotionConfig reducedMotion={calmMode ? "always" : "user"}>
       <div className="min-h-screen bg-[#06070A] text-[#F7F4ED] relative overflow-x-clip">
-        <HomeHeader onPreviewResume={handleOpenResume} />
+        <HomeHeader
+          onPreviewResume={handleOpenResume}
+          onOpenContact={() => setContactOpen(true)}
+          onCopy={handleCopy}
+        />
 
         <main>
           <HomeHero

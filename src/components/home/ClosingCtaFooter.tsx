@@ -91,11 +91,11 @@ export function ClosingCtaFooter({
             </div>
 
             <div className="lg:col-span-3 flex lg:justify-center">
-              <MagneticWrapper>
+              <MagneticWrapper className="w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={onOpenContact}
-                  className="btn-shimmer group/cta inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] shadow-[0_12px_34px_rgba(249,115,22,0.34)] hover:shadow-[0_16px_42px_rgba(249,115,22,0.48)] hover:brightness-105 transition-all cursor-pointer"
+                  className="btn-shimmer group/cta w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-[#06070A] shadow-[0_12px_34px_rgba(249,115,22,0.34)] hover:shadow-[0_16px_42px_rgba(249,115,22,0.48)] hover:brightness-105 transition-all cursor-pointer"
                 >
                   <span>Contact Me</span>
                   <ArrowRight className="w-4 h-4 group-hover/cta:translate-x-1 transition-transform" />
