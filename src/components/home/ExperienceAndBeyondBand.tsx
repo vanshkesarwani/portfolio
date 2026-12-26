@@ -148,9 +148,9 @@ export function ExperienceAndBeyondBand({
               <span>03. Experience &amp; Journey</span>
             </div>
             <h2 className="font-[family-name:var(--font-editorial)] font-bold text-[clamp(1.75rem,4.5vw,2.875rem)] leading-[1.08] tracking-tight text-[#F7F4ED]">
-              Building Solutions at{" "}
+              Where Code Meets{" "}
               <span className="bg-gradient-to-r from-[#F97316] via-[#FB923C] to-[#F59E0B] bg-clip-text text-transparent">
-                {COMPANY_FULL_NAME}
+                Real-World Impact.
               </span>
             </h2>
           </div>
