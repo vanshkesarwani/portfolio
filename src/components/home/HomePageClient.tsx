@@ -60,7 +60,7 @@ export function HomePageClient() {
   return (
     <MotionConfig reducedMotion={calmMode ? "always" : "user"}>
       <div className="min-h-screen bg-[#06070A] text-[#F7F4ED] relative overflow-x-clip">
-        <HomeHeader onOpenCommandPalette={() => setPaletteOpen(true)} />
+        <HomeHeader />
 
         <main>
           <HomeHero

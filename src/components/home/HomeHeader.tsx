@@ -7,7 +7,7 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import { Command, Download, Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
 
 const NAV_ITEMS = [
@@ -19,11 +19,7 @@ const NAV_ITEMS = [
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
-interface HomeHeaderProps {
-  onOpenCommandPalette: () => void;
-}
-
-export function HomeHeader({ onOpenCommandPalette }: HomeHeaderProps) {
+export function HomeHeader() {
   const [activeId, setActiveId] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -124,19 +120,8 @@ export function HomeHeader({ onOpenCommandPalette }: HomeHeaderProps) {
           })}
         </nav>
 
-        {/* Right Controls: ⌘K Trigger, Download Resume, Mobile Menu */}
+        {/* Right Controls: Download Resume, Mobile Menu */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenCommandPalette}
-            aria-label="Open command palette"
-            title="Quick Actions (⌘K / Ctrl+K)"
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 rounded-full text-xs font-mono text-[#D1D5DB] glass-surface hover:border-[#F97316]/60 hover:text-[#FBBF24] transition-all cursor-pointer"
-          >
-            <Command className="w-3.5 h-3.5 text-[#F97316]" />
-            <span className="hidden sm:inline">K</span>
-          </button>
-
           <a
             href={portfolioData.personal.contact.resumePdf}
             download="Vansh_Kumar_Kesarwani_Resume.pdf"
