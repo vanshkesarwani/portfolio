@@ -13,8 +13,8 @@ import { portfolioData } from "@/data/portfolioData";
 const NAV_ITEMS = [
   { id: "hero", label: "Home", href: "#hero" },
   { id: "about", label: "About", href: "#about" },
-  { id: "projects", label: "Projects", href: "#projects" },
   { id: "skills", label: "Skills", href: "#skills" },
+  { id: "projects", label: "Projects", href: "#projects" },
   { id: "experience", label: "Experience", href: "#experience" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];
@@ -42,15 +42,16 @@ export function HomeHeader({ onOpenCommandPalette }: HomeHeaderProps) {
         setActiveId("hero");
         return;
       }
-      const probe = window.scrollY + 260;
-      for (const item of NAV_ITEMS) {
+      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
+        const item = NAV_ITEMS[i];
         if (item.id === "hero") continue;
         const el = document.getElementById(item.id);
-        if (el && probe >= el.offsetTop && probe < el.offsetTop + el.offsetHeight) {
+        if (el && el.getBoundingClientRect().top <= 240) {
           setActiveId(item.id);
-          break;
+          return;
         }
       }
+      setActiveId("hero");
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
