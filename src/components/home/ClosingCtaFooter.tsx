@@ -74,17 +74,16 @@ export function ClosingCtaFooter({
             <div className="lg:col-span-5 space-y-2.5">
               <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#F59E0B]">
                 <Sparkles className="w-3.5 h-3.5 fill-[#F59E0B]" />
-                <span>Start a Conversation</span>
+                <span>Get In Touch</span>
               </div>
               <h2 className="font-[family-name:var(--font-editorial)] text-[clamp(1.625rem,3.6vw,2.125rem)] font-bold leading-tight text-[#F7F4ED]">
                 Let&apos;s Build Something{" "}
                 <span className="bg-gradient-to-r from-[#F97316] via-[#FB923C] to-[#F59E0B] bg-clip-text text-transparent">
-                  Extraordinary
-                </span>{" "}
-                Together.
+                  Impactful.
+                </span>
               </h2>
               <p className="text-xs sm:text-sm text-[#9CA3AF]">
-                Got an ambitious build, startup idea, or full-stack role? Let&apos;s ship it.
+                Open to software engineering roles, internships, and technical collaborations.
               </p>
             </div>
 

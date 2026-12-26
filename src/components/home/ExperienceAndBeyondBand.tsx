@@ -144,7 +144,7 @@ export function ExperienceAndBeyondBand({
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#F59E0B]">
               <Sparkles className="w-3.5 h-3.5 fill-[#F59E0B]" />
-              <span>03. Experience &amp; Journey</span>
+              <span>03. Experience &amp; Education</span>
             </div>
             <h2 className="font-[family-name:var(--font-editorial)] font-bold text-[clamp(1.75rem,4.5vw,2.875rem)] leading-[1.08] tracking-tight text-[#F7F4ED]">
               Where Code Meets{" "}
@@ -155,7 +155,7 @@ export function ExperienceAndBeyondBand({
           </div>
 
           <p className="text-xs sm:text-sm text-[#9CA3AF] max-w-sm leading-relaxed">
-            Shipping production MERN &amp; React Native systems backed by strong CS &amp; AI/ML academics.
+            Industry internship experience backed by focused CS and AI/ML education.
           </p>
         </motion.div>
 

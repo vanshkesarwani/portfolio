@@ -108,19 +108,18 @@ export function CertificationsBand({ calmMode }: CertificationsBandProps) {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#F59E0B]">
               <Sparkles className="w-3.5 h-3.5 fill-[#F59E0B]" />
-              <span>05. Certifications &amp; Credentials</span>
+              <span>05. Certifications</span>
             </div>
             <h2 className="font-[family-name:var(--font-editorial)] font-bold text-[clamp(1.75rem,4.5vw,2.875rem)] leading-[1.08] tracking-tight text-[#F7F4ED]">
               Verified{" "}
               <span className="bg-gradient-to-r from-[#F97316] via-[#FB923C] to-[#F59E0B] bg-clip-text text-transparent">
-                Milestones.
+                Credentials.
               </span>
             </h2>
           </div>
 
           <p className="text-xs sm:text-sm text-[#9CA3AF] max-w-sm leading-relaxed">
-            Select any credential to inspect skills covered, preview the original
-            certificate inline, or verify on Google Drive.
+            Select any credential to inspect skills covered, preview inline, or open on Google Drive.
           </p>
         </motion.div>
 

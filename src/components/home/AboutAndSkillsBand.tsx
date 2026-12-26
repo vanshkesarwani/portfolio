@@ -33,18 +33,18 @@ interface AboutAndSkillsBandProps {
 const FOCUS_PILLARS = [
   {
     icon: Code2,
-    title: "Frontend Craft",
-    desc: "Tactile interfaces built for 60fps flow and sharp hierarchy.",
+    title: "Full-Stack Web",
+    desc: "Next.js, React, and Node.js systems with clean REST APIs.",
   },
   {
     icon: Cpu,
-    title: "AI & Data",
-    desc: "Semantic search, ML workflows, and high-signal analytics.",
+    title: "AI & Analytics",
+    desc: "Semantic search, LLM workflows, Python, SQL, and Power BI.",
   },
   {
     icon: Layers,
-    title: "Modern Stack",
-    desc: "Resilient full-stack architecture from DB schema to edge deploy.",
+    title: "Mobile & Cloud",
+    desc: "Cross-platform React Native apps, Docker, and CI/CD pipelines.",
   },
 ];
 
@@ -198,18 +198,18 @@ export function AboutAndSkillsBand({
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#F59E0B]">
               <Sparkles className="w-3.5 h-3.5 fill-[#F59E0B]" />
-              <span>01. About Me &amp; Craft</span>
+              <span>01. About Me</span>
             </div>
             <h2 className="font-[family-name:var(--font-editorial)] text-[clamp(1.75rem,4.5vw,2.875rem)] font-bold leading-[1.08] tracking-tight text-[#F7F4ED]">
               Engineering with{" "}
               <span className="bg-gradient-to-r from-[#F97316] via-[#FB923C] to-[#F59E0B] bg-clip-text text-transparent">
-                Design Precision.
+                Precision.
               </span>
             </h2>
           </div>
 
           <p className="text-xs sm:text-sm text-[#9CA3AF] max-w-sm leading-relaxed">
-            Built with clean architecture and tactile motion for everyday usability.
+            Combining full-stack engineering, mobile development, and applied AI.
           </p>
         </motion.div>
 
@@ -411,8 +411,7 @@ export function AboutAndSkillsBand({
               </h3>
 
               <p className="text-sm text-[#9CA3AF] leading-relaxed">
-                Battle-tested tools I reach for to ship fast web apps, mobile
-                products, and practical AI pipelines.
+                Core technologies I use to build web applications, mobile apps, and AI-powered systems.
               </p>
             </motion.div>
 

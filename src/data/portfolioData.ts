@@ -87,9 +87,9 @@ export const portfolioData = {
     firstName: "Vansh",
     lastName: "Kesarwani",
     monogram: "VK",
-    availability: "Open to Ship · Available for Opportunities",
+    availability: "Available for Software & AI Roles",
     designationLine:
-      "Associate Software Engineer • MERN Stack • React Native • AI & ML",
+      "Associate Software Engineer · MERN Stack · React Native · AI & ML",
     identities: [
       "Associate Software Engineer",
       "MERN Stack Developer",
@@ -97,21 +97,21 @@ export const portfolioData = {
       "AI & Machine Learning Enthusiast",
     ],
     aboutCardBio:
-      "BCA graduate and MCA (AI & ML) scholar focused on sharp UI motion, scalable APIs, and applied AI. From MERN & React Native apps to semantic matching and 110K+ row analytics, I build practical software end to end.",
+      "BCA graduate and MCA (AI & ML) student building full-stack web apps, React Native mobile products, and applied AI pipelines. Focused on scalable APIs, clean architecture, and data-driven software.",
     beyondBio:
-      "Always learning, always shipping — mixing engineering rigor with creative craft so every pixel and endpoint earns its place.",
+      "Committed to continuous learning, structured problem solving, and engineering dependable software that delivers practical real-world value.",
     vibeStates: [
-      { label: "Building", value: "Next.js + Applied AI Systems" },
-      { label: "Exploring", value: "RAG Pipelines & 3D Web Motion" },
-      { label: "Mode", value: "Deep Focus · Ready to Collab" },
+      { label: "Building", value: "Next.js & Applied AI Apps" },
+      { label: "Exploring", value: "RAG, LLMs & Vector Search" },
+      { label: "Focus", value: "Full-Stack & Data Systems" },
     ],
     marqueeItems: [
-      "WEB & MOBILE",
-      "SEMANTIC AI & RAG",
+      "FULL-STACK SYSTEMS",
+      "MOBILE ENGINEERING",
+      "SEMANTIC AI & LLMS",
       "DATA ANALYTICS",
-      "INTERACTIVE 3D UI",
-      "SCALABLE APIS",
-      "CLOUD & DEVOPS",
+      "REST APIS & CLOUD",
+      "DATABASE DESIGN",
     ],
     location: "Pratapgarh, Uttar Pradesh, India",
     contact: {
@@ -245,7 +245,7 @@ export const portfolioData = {
         "ReportLab",
       ],
       description:
-        "An AI-driven talent matching platform that parses resumes, computes semantic similarity with Sentence Transformers and PyTorch, detects skill gaps, ranks candidates, and exports structured PDF match reports.",
+        "AI matching platform that parses resumes, computes semantic similarity with PyTorch embeddings, detects skill gaps, and exports PDF evaluation reports.",
       features: [
         "Resume parsing",
         "AI-powered job matching",
@@ -294,7 +294,7 @@ export const portfolioData = {
         "Cloudinary",
       ],
       description:
-        "A production-deployed luxury e-commerce web application featuring product search, cart and wishlist management, coupon discounts, order tracking, Cloudinary media storage, and a role-based admin dashboard.",
+        "Production MERN e-commerce storefront featuring product search, cart and wishlist, coupon checkout, order tracking, Cloudinary media, and an admin RBAC dashboard.",
       features: [
         "Product browsing and search",
         "Shopping cart and wishlist",
@@ -347,7 +347,7 @@ export const portfolioData = {
         "Mapbox",
       ],
       description:
-        "A full-stack vacation rental platform enabling property discovery, search and filtering, interactive Mapbox location maps, Passport.js session authorization, and host listing management.",
+        "Full-stack vacation rental platform with property search, Mapbox location discovery, Passport.js authorization, and host listing management.",
       features: [
         "Property discovery",
         "Search and filtering",
@@ -389,7 +389,7 @@ export const portfolioData = {
       statusLabel: "Data & BI",
       technologies: ["Python", "SQL", "Pandas", "Power BI"],
       description:
-        "End-to-end revenue analytics across 110K+ e-commerce orders using Python, SQL, and Pandas to perform customer segmentation, RFM scoring, Customer Lifetime Value modeling, and interactive Power BI reporting.",
+        "Revenue analytics across 110K+ orders using Python, SQL, and Pandas for customer segmentation, RFM scoring, CLV modeling, and Power BI dashboards.",
       features: [
         "Analysis of 110K+ orders",
         "Customer segmentation",
@@ -422,13 +422,13 @@ export const portfolioData = {
   experienceTimeline: {
     id: "vastoratech",
     company: "VastoraTech",
-    location: "Onsite · Web & Mobile Engineering",
+    location: "Web & Mobile Engineering",
     positions: [
       {
         title: "Associate Software Engineer — Internship",
         period: "September 2026 – December 2026",
         summary:
-          "Built full-stack MERN Stack web platforms and React Native mobile features across MongoDB, Express.js, React.js, and Node.js with clean REST API and Git workflows.",
+          "Developed MERN Stack web applications and React Native mobile features across MongoDB, Express.js, React.js, and Node.js with REST APIs and Git workflows.",
         stack: [
           "MERN Stack",
           "React Native",
@@ -479,7 +479,7 @@ export const portfolioData = {
       issuer: "Apna College",
       category: "MERN Stack & Backend Engineering",
       scope:
-        "Comprehensive full-stack engineering covering responsive UI, REST APIs, database modeling, and production authentication workflows.",
+        "Full-stack MERN engineering covering responsive interfaces, REST APIs, database modeling, and JWT authentication.",
       skills: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "Git & GitHub"],
       url: "https://drive.google.com/file/d/1ThsvI_blLCtd-6mlK_5YdjeSXW8d1PB4/view",
       previewUrl:
@@ -492,7 +492,7 @@ export const portfolioData = {
       issuer: "CodeWithHarry",
       category: "Data Analytics & AI Workflows",
       scope:
-        "End-to-end data cleaning, exploratory analysis, SQL querying, BI dashboarding, and AI-assisted analytical workflows.",
+        "Data cleaning, SQL querying, exploratory analysis, Power BI dashboards, and AI-assisted analytics workflows.",
       skills: ["Python", "Pandas", "NumPy", "SQL", "Power BI", "AI Workflows"],
       url: "https://drive.google.com/file/d/1leWI4uJOYaAxvqI8bp8SbK-xOer44viY/view",
       previewUrl:
@@ -505,7 +505,7 @@ export const portfolioData = {
       issuer: "Apna College",
       category: "Algorithmic Problem Solving",
       scope:
-        "Core computer science problem solving across recursion, dynamic structures, trees, graphs, and time/space optimization.",
+        "Algorithmic problem solving in Java across recursion, trees, graphs, dynamic structures, and complexity analysis.",
       skills: ["Java", "Arrays", "Linked Lists", "Trees", "Graphs", "Complexity"],
       url: "https://drive.google.com/file/d/1Y5EcrUWaGN70JJUh_M1-h54jSyw9-v8S/view",
       previewUrl:
@@ -518,7 +518,7 @@ export const portfolioData = {
       issuer: "Vastora Tech Pvt. Ltd.",
       category: "Industry Internship Verification",
       scope:
-        "Verified industry internship completion (September 2026 – December 2026) building MERN Stack & React Native applications.",
+        "Verified software engineering internship (Sep 2026 – Dec 2026) building MERN Stack and React Native applications.",
       skills: ["MERN Stack", "React Native", "MongoDB", "Express.js", "Node.js"],
       url: "https://drive.google.com/file/d/12jk7po1nFPBnFoHImH_tD0FrarevTA8e/view",
       previewUrl:

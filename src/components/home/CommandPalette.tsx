@@ -19,7 +19,7 @@ import { portfolioData } from "@/data/portfolioData";
 
 interface CommandAction {
   id: string;
-  group: "Navigate" | "Actions" | "Projects" | "Vibe";
+  group: "Navigate" | "Actions" | "Projects" | "Display";
   label: string;
   hint: string;
   keywords: string;
@@ -121,7 +121,7 @@ export function CommandPalette({
       {
         id: "nav-certifications",
         group: "Navigate",
-        label: "Go to 05. Certifications & Credentials",
+        label: "Go to 05. Certifications",
         hint: "#certifications",
         keywords: "certifications certificates apna college codewithharry vastora",
         Icon: Compass,
@@ -192,11 +192,11 @@ export function CommandPalette({
       },
       {
         id: "vibe-calm",
-        group: "Vibe",
+        group: "Display",
         label: calmMode
-          ? "Enable Ambient Motion & 3D Tilt"
-          : "Switch to Calm Mode (Reduced Motion)",
-        hint: calmMode ? "Currently Calm" : "3D Active",
+          ? "Enable 3D & Motion Effects"
+          : "Enable Reduced Motion Mode",
+        hint: calmMode ? "Reduced Motion" : "3D Active",
         keywords: "calm reduced motion animation accessibility 3d toggle",
         Icon: calmMode ? Sparkles : VolumeX,
         run: () => {
