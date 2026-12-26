@@ -222,11 +222,11 @@ export function AboutAndSkillsBand({
           <TiltBentoCard
             interactive={interactive}
             staticMode={staticMode}
-            className="lg:col-span-5 min-h-[340px] sm:min-h-[450px] flex flex-col justify-end p-5 sm:p-6"
+            className="lg:col-span-5 min-h-[360px] sm:min-h-[450px] flex flex-col items-center justify-center p-6 sm:p-8"
           >
             <div
               aria-hidden="true"
-              className="absolute inset-x-8 bottom-10 h-64 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.22),transparent_70%)] blur-2xl pointer-events-none"
+              className="absolute inset-0 m-auto w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.24),transparent_70%)] blur-2xl pointer-events-none"
             />
 
             <svg
@@ -260,15 +260,15 @@ export function AboutAndSkillsBand({
               whileHover={interactive ? { scale: 1.03, y: -4 } : undefined}
               transition={{ duration: 0.35 }}
               style={interactive ? { transform: "translateZ(24px)" } : undefined}
-              className="relative mx-auto w-[220px] min-[390px]:w-[260px] sm:w-[310px] h-[290px] min-[390px]:h-[340px] sm:h-[395px] z-10"
+              className="relative mx-auto w-[230px] min-[390px]:w-[270px] sm:w-[310px] aspect-square z-10"
             >
               <Image
                 src="/images/vansh-about-hd.png"
                 alt="Vansh Kumar Kesarwani monochrome portrait"
                 fill
                 unoptimized
-                sizes="(max-width: 390px) 220px, (max-width: 1024px) 310px, 340px"
-                className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.85)]"
+                sizes="(max-width: 390px) 230px, (max-width: 1024px) 310px, 340px"
+                className="object-contain object-center drop-shadow-[0_20px_40px_rgba(0,0,0,0.85)]"
               />
             </motion.div>
 
