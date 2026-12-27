@@ -361,14 +361,28 @@ export function ExperienceAndBeyondBand({
             <div className="relative z-20 flex items-end justify-between gap-3 pt-4 border-t border-white/[0.06] preserve-3d">
               <div
                 style={interactive ? { transform: "translateZ(46px)" } : undefined}
-                className="pb-2"
+                className="pb-1"
               >
-                <span className="block text-[11px] font-mono uppercase tracking-wider text-[#9CA3AF] mb-1">
+                <span className="block text-[11px] font-mono uppercase tracking-wider text-[#9CA3AF] mb-1.5">
                   Signed
                 </span>
-                <span className="font-[family-name:var(--font-script)] text-3xl sm:text-4xl text-[#FBBF24] -rotate-6 inline-block drop-shadow-[0_4px_14px_rgba(249,115,22,0.3)]">
-                  Vansh
-                </span>
+                <motion.div
+                  initial={staticMode ? false : { opacity: 0, scale: 0.9, y: 8 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={interactive ? { scale: 1.05 } : undefined}
+                  className="relative w-28 min-[390px]:w-32 sm:w-36 aspect-[759/694] select-none"
+                >
+                  <Image
+                    src="/images/vansh-signature.png"
+                    alt="Handwritten signature of Vansh"
+                    fill
+                    unoptimized
+                    sizes="(max-width: 390px) 112px, (max-width: 640px) 128px, 144px"
+                    className="object-contain object-left-bottom drop-shadow-[0_6px_18px_rgba(249,115,22,0.35)]"
+                  />
+                </motion.div>
               </div>
 
               <div className="relative w-36 min-[390px]:w-44 sm:w-48 h-40 min-[390px]:h-48 sm:h-52 flex items-end justify-center shrink-0 perspective-800 preserve-3d">
