@@ -15,13 +15,27 @@ import {
   Award,
   Briefcase,
   Building2,
+  Compass,
   GraduationCap,
   Sparkles,
+  Terminal,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
 import { useInteractiveTiltEnabled } from "@/hooks/useFinePointer";
 
 const COMPANY_FULL_NAME = "Vastora Tech Pvt. Ltd.";
+const BEYOND_TRAITS = [
+  {
+    icon: Terminal,
+    label: "Architecture",
+    value: "Readable, modular code",
+  },
+  {
+    icon: Compass,
+    label: "Growth",
+    value: "Continuous engineering R&D",
+  },
+];
 
 interface ExperienceAndBeyondBandProps {
   calmMode: boolean;
@@ -334,78 +348,112 @@ export function ExperienceAndBeyondBand({
             delay={0.1}
             interactive={interactive}
             staticMode={staticMode}
-            className="lg:col-span-5 p-5 sm:p-8 lg:p-9 flex flex-col justify-between gap-6"
+            className="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-5"
           >
             <div
               aria-hidden="true"
               className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#F59E0B]/12 blur-3xl pointer-events-none"
             />
 
+            {/* Top Copy & Principles */}
             <div className="relative z-20 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#F59E0B]">
-                <Sparkles className="w-3.5 h-3.5 fill-[#F59E0B]" />
-                <span>04. Beyond the Code</span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#F59E0B]">
+                  <Sparkles className="w-3.5 h-3.5 fill-[#F59E0B]" />
+                  <span>04. Beyond the Code</span>
+                </div>
+
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#06070A]/80 border border-white/10 text-[#9CA3AF]">
+                  Mindset
+                </span>
               </div>
 
-              <h3 className="font-[family-name:var(--font-editorial)] text-[clamp(1.5rem,3.5vw,2rem)] font-bold leading-[1.15] text-[#F7F4ED]">
+              <h3 className="font-[family-name:var(--font-editorial)] text-[clamp(1.45rem,3.4vw,1.9rem)] font-bold leading-[1.15] text-[#F7F4ED]">
                 A Learner. A Creator.
                 <br />
                 <span className="text-[#F97316]">A Dreamer.</span>
               </h3>
 
-              <p className="text-sm text-[#9CA3AF] leading-[1.75]">
+              <p className="text-xs sm:text-sm text-[#9CA3AF] leading-[1.7]">
                 {portfolioData.personal.beyondBio}
               </p>
+
+              {/* Structured Engineering Principles */}
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                {BEYOND_TRAITS.map((trait) => {
+                  const Icon = trait.icon;
+                  return (
+                    <div
+                      key={trait.label}
+                      className="rounded-2xl bg-[#06070A]/75 border border-white/[0.07] p-3 space-y-1.5 hover:border-[#F97316]/35 transition-colors"
+                    >
+                      <div className="flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#F59E0B]">
+                        <Icon className="w-3.5 h-3.5 shrink-0" />
+                        <span>{trait.label}</span>
+                      </div>
+                      <div className="text-[11.5px] sm:text-xs font-medium text-[#E5E7EB] leading-snug">
+                        {trait.value}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="relative z-20 flex items-end justify-between gap-3 pt-4 border-t border-white/[0.06] preserve-3d">
+            {/* Structured Signature & Portrait Showcase Frame */}
+            <div className="relative z-20 rounded-2xl bg-[#06070A]/75 border border-white/[0.08] px-4 sm:px-5 pt-4 pb-0 overflow-hidden flex items-end justify-between gap-3 preserve-3d">
+              {/* Left Signature Plaque */}
               <div
-                style={interactive ? { transform: "translateZ(46px)" } : undefined}
-                className="pb-1"
+                style={interactive ? { transform: "translateZ(36px)" } : undefined}
+                className="pb-4 space-y-1 shrink-0"
               >
-                <span className="block text-[11px] font-mono uppercase tracking-wider text-[#9CA3AF] mb-1.5">
+                <span className="block text-[9.5px] font-mono uppercase tracking-[0.18em] text-[#9CA3AF]">
                   Signed
                 </span>
                 <motion.div
-                  initial={staticMode ? false : { opacity: 0, scale: 0.9, y: 8 }}
+                  initial={staticMode ? false : { opacity: 0, scale: 0.92, y: 6 }}
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                   whileHover={interactive ? { scale: 1.05 } : undefined}
-                  className="relative w-28 min-[390px]:w-32 sm:w-36 aspect-[759/694] select-none"
+                  className="relative w-[76px] min-[390px]:w-[86px] sm:w-[94px] aspect-[759/694] select-none"
                 >
                   <Image
                     src="/images/vansh-signature.png"
                     alt="Handwritten signature of Vansh"
                     fill
                     unoptimized
-                    sizes="(max-width: 390px) 112px, (max-width: 640px) 128px, 144px"
-                    className="object-contain object-left-bottom drop-shadow-[0_6px_18px_rgba(249,115,22,0.35)]"
+                    sizes="(max-width: 390px) 76px, (max-width: 640px) 86px, 94px"
+                    className="object-contain object-left-bottom drop-shadow-[0_4px_12px_rgba(249,115,22,0.3)]"
                   />
                 </motion.div>
+                <span className="block text-[10px] font-mono text-[#D1D5DB]/75 pt-0.5">
+                  Vansh K. Kesarwani
+                </span>
               </div>
 
-              <div className="relative w-36 min-[390px]:w-44 sm:w-48 h-40 min-[390px]:h-48 sm:h-52 flex items-end justify-center shrink-0 perspective-800 preserve-3d">
+              {/* Right 3D Portrait & Precessing Halo */}
+              <div className="relative w-32 min-[390px]:w-36 sm:w-44 h-36 min-[390px]:h-40 sm:h-44 flex items-end justify-center shrink-0 perspective-800 preserve-3d">
                 {/* 3D Precessing Gyroscope Ring behind portrait */}
                 <div
                   aria-hidden="true"
-                  className="absolute right-0 bottom-0 w-36 min-[390px]:w-44 h-36 min-[390px]:h-44 preserve-3d pointer-events-none"
-                  style={{ transform: "rotateX(58deg) rotateY(-18deg) translateZ(-16px)" }}
+                  className="absolute right-1 bottom-1 w-28 min-[390px]:w-32 sm:w-36 h-28 min-[390px]:h-32 sm:h-36 preserve-3d pointer-events-none"
+                  style={{ transform: "rotateX(58deg) rotateY(-18deg) translateZ(-14px)" }}
                 >
                   <motion.div
                     animate={staticMode ? undefined : { rotateZ: 360 }}
                     transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-                    className="relative w-full h-full rounded-full border-2 border-[#F97316]/75 shadow-[0_0_28px_rgba(249,115,22,0.35)]"
+                    className="relative w-full h-full rounded-full border-2 border-[#F97316]/75 shadow-[0_0_24px_rgba(249,115,22,0.32)]"
                   >
-                    <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#FDE68A] shadow-[0_0_12px_2px_rgba(249,115,22,0.95)]" />
+                    <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#FDE68A] shadow-[0_0_10px_2px_rgba(249,115,22,0.9)]" />
                   </motion.div>
                 </div>
 
                 {/* Secondary Outer Counter-Orbit */}
                 <div
                   aria-hidden="true"
-                  className="absolute right-0 bottom-0 w-40 min-[390px]:w-48 h-40 min-[390px]:h-48 preserve-3d pointer-events-none"
-                  style={{ transform: "rotateX(68deg) rotateY(18deg) translateZ(-28px)" }}
+                  className="absolute right-0 bottom-0 w-32 min-[390px]:w-36 sm:w-40 h-32 min-[390px]:h-36 sm:h-40 preserve-3d pointer-events-none"
+                  style={{ transform: "rotateX(68deg) rotateY(18deg) translateZ(-24px)" }}
                 >
                   <motion.div
                     animate={staticMode ? undefined : { rotateZ: -360 }}
@@ -415,18 +463,22 @@ export function ExperienceAndBeyondBand({
                 </div>
 
                 <motion.div
-                  whileHover={interactive ? { scale: 1.05, y: -6 } : undefined}
+                  whileHover={interactive ? { scale: 1.05, y: -4 } : undefined}
                   transition={{ type: "spring", stiffness: 240, damping: 20 }}
-                  style={interactive ? { transform: "translateZ(36px)" } : undefined}
-                  className="relative w-36 min-[390px]:w-44 sm:w-48 h-40 min-[390px]:h-48 sm:h-52 z-10"
+                  style={interactive ? { transform: "translateZ(30px)" } : undefined}
+                  className="relative w-32 min-[390px]:w-36 sm:w-44 h-36 min-[390px]:h-40 sm:h-44 z-10"
                 >
                   <Image
                     src="/images/vansh-beyond-hd.png"
                     alt="Vansh Kumar Kesarwani monochrome upward portrait"
                     fill
                     unoptimized
-                    sizes="(max-width: 390px) 144px, (max-width: 640px) 176px, 192px"
-                    className="object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.85)]"
+                    sizes="(max-width: 390px) 128px, (max-width: 640px) 144px, 176px"
+                    className="object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#06070A] to-transparent pointer-events-none"
                   />
                 </motion.div>
               </div>
